@@ -1,0 +1,147 @@
+import ownerPortraitImg from '../assets/images/nagesh-andhale.jpg';
+import aboutMilkCansImg from '../assets/images/nagesh-milk-cans.jpg';
+import officialLogoImg from '../assets/images/mama-bhanje-logo-web.jpg';
+
+/**
+ * CENTRALIZED BUSINESS & MEDIA CONFIGURATION
+ * --------------------------------------------------------------------------
+ * Official branding, owner details, address, contact channels, and media paths.
+ */
+
+export const businessConfig = {
+  // Official Business Branding
+  businessName: {
+    mr: 'मामा भांजे',
+    en: 'MAMA BHANJE'
+  },
+  businessNameMarathi: 'मामा भांजे',
+  businessNameEnglish: 'MAMA BHANJE',
+  logoTitle: {
+    mr: 'मामा भांजे डेअरी',
+    en: 'MAMA BHANJE'
+  },
+  businessCategory: {
+    mr: 'म्हशीचा गोठा आणि दूध पुरवठा व्यवसाय',
+    en: 'Buffalo Dairy Farm & Milk Supply'
+  },
+  businessTagline: {
+    mr: 'आपला विश्वास, आमची परंपरा!',
+    en: 'Your Trust, Our Tradition!'
+  },
+
+  // Owner Information
+  ownerName: {
+    mr: 'नागेश आंधळे',
+    en: 'Nagesh Andhale'
+  },
+  ownerDisplayName: {
+    mr: 'श्री. नागेश आंधळे',
+    en: 'Mr. Nagesh Andhale'
+  },
+
+  // Complete Business Address
+  address: {
+    mr: 'मु. पो. पिंपळगाव टप्पा (आघव वस्ती), ता. पाथर्डी, जि. अहिल्यानगर, महाराष्ट्र - ४१४१०२.',
+    en: 'At.Post. Pimpalgoan Tappa (Aghav Vasti), Tal. Pathardi, Dist. Ahilyanagar, Maharashtra - 414102, India.'
+  },
+  location: {
+    mr: 'मु. पो. पिंपळगाव टप्पा (आघव वस्ती), ता. पाथर्डी, जि. अहिल्यानगर - ४१४१०२',
+    en: 'At.Post. Pimpalgoan Tappa (Aghav Vasti), Tal Pathardi, Dist Ahilyanagar 414102'
+  },
+  shortLocation: {
+    mr: 'पाथर्डी, जि. अहिल्यानगर, महाराष्ट्र',
+    en: 'Pathardi, Dist. Ahilyanagar, Maharashtra'
+  },
+  heroLocation: {
+    mr: 'पिंपळगाव टप्पा, पाथर्डी',
+    en: 'Pimpalgoan Tappa, Pathardi'
+  },
+
+  // Centralized Contact & WhatsApp Configuration
+  contact: {
+    phone: '9527837815',
+    displayPhone: '9527837815',
+    telHref: 'tel:+919527837815',
+    whatsapp: '919527837815',
+    whatsappNumber: '919527837815',
+    displayWhatsapp: '+91 9527837815',
+    email: 'nageshandhale80@gmail.com',
+    timings: {
+      mr: '[सकाळी व संध्याकाळी दुग्ध पुरवठा वेळ येथे नमूद करा]',
+      en: '[Morning & Evening supply hours to be added]'
+    }
+  },
+
+  // Google Maps Configuration
+  googleMaps: {
+    latitude: 19.064418,
+    longitude: 75.291,
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=19.064418%2C75.291000',
+    embedUrl: 'https://www.google.com/maps?q=19.064418,75.291000&output=embed'
+  },
+
+  // SEO & Domain Placeholders
+  seo: {
+    canonicalUrl: 'https://example-dairy-business.in/',
+    siteName: {
+      mr: 'मामा भांजे',
+      en: 'MAMA BHANJE'
+    }
+  },
+
+  // Reusable Media Slot Configuration
+  media: {
+    logo: {
+      src: officialLogoImg,
+      alt: 'Mama Bhanje Dairy Official Logo'
+    },
+    hero: {
+      type: 'image', // supports 'image' or 'video'
+      src: null,
+      poster: null
+    },
+    ownerPortrait: {
+      src: ownerPortraitImg
+    },
+    aboutOwnerPhoto: {
+      src: aboutMilkCansImg
+    },
+    wholesaleFeature: {
+      src: null
+    },
+    farmEnvironment: [
+      { id: 'buffalo-care', src: null },
+      { id: 'buffalo-closeup', src: null },
+      { id: 'farm-premises', src: null },
+      { id: 'milk-collection', src: null },
+      { id: 'daily-operations', src: null }
+    ],
+    gallery: [
+      { id: 'gallery-1', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'gallery-2', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'gallery-3', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'gallery-4', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'gallery-5', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'gallery-6', src: null, aspect: 'aspect-[4/3]' }
+    ],
+    videos: [
+      { id: 'video-farm-intro', src: null, poster: null },
+      { id: 'video-buffaloes', src: null, poster: null },
+      { id: 'video-milk-collection', src: null, poster: null },
+      { id: 'video-daily-routine', src: null, poster: null }
+    ]
+  }
+};
+
+/**
+ * Generates a formatted WhatsApp URL using the centralized business number (+91).
+ */
+export function buildWhatsAppUrl(message) {
+  const digits = String(businessConfig.contact.whatsappNumber || '').replace(/\D/g, '');
+  if (!message) {
+    return `https://wa.me/${digits}`;
+  }
+  const encoded = encodeURIComponent(message);
+  return `https://wa.me/${digits}?text=${encoded}`;
+}

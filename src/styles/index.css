@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FFFDF7;
+    color: #254B32;
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ensure comfortable line-height and spacing for Devanagari script */
+  [lang='mr'] body,
+  .font-devanagari {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+    line-height: 1.7;
+    letter-spacing: 0.005em;
+  }
+
+  [lang='mr'] h1,
+  [lang='mr'] h2,
+  [lang='mr'] h3,
+  [lang='mr'] h4 {
+    line-height: 1.32;
+  }
+
+  [lang='en'] .font-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  [lang='mr'] .font-heading {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+}
+
+@layer components {
+  /* Full-width responsive container across 360px mobile to 1920px desktop */
+  .site-container {
+    @apply mx-auto w-full max-w-[1760px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16;
+  }
+}
+
+/* Subtle traditional brass-gold hairline accent */
+.heritage-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(155, 107, 56, 0.35) 20%,
+    rgba(214, 166, 79, 0.75) 50%,
+    rgba(155, 107, 56, 0.35) 80%,
+    transparent 100%
+  );
+}
+
+/* Focus ring for accessibility */
+*:focus-visible {
+  outline: 2px solid #D6A64F;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
