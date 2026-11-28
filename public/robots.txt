@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example-dairy-business.in/sitemap.xml
+Sitemap: https://mama-bhanje.vercel.app/sitemap.xml
