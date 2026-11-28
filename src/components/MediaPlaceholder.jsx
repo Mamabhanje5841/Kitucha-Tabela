@@ -13,6 +13,7 @@ export function PhotoPlaceholder({
   subtitle,
   aspectClass = 'aspect-[4/3]',
   variant = 'photo', // 'photo' | 'portrait' | 'dark'
+  icon: CustomIcon,
   className = '',
   imageClassName = '',
   children
@@ -33,7 +34,7 @@ export function PhotoPlaceholder({
     );
   }
 
-  const Icon = variant === 'portrait' ? User : Camera;
+  const Icon = CustomIcon || (variant === 'portrait' ? User : Camera);
   const isDark = variant === 'dark';
 
   return (
@@ -132,8 +133,11 @@ export function VideoPlaceholder({
   title,
   description,
   playLabel,
+  icon: CustomIcon,
   onPlay
 }) {
+  const VideoIcon = CustomIcon || Film;
+
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-earth/20 bg-offwhite shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card hover:border-gold/70">
       <div className="relative aspect-video w-full overflow-hidden bg-forest-dark text-offwhite">
@@ -151,9 +155,9 @@ export function VideoPlaceholder({
               className="pointer-events-none absolute inset-3 rounded-xl border border-dashed border-gold/30"
               aria-hidden="true"
             />
-            <Film className="mb-2 h-6 w-6 text-gold/80" aria-hidden="true" />
+            <VideoIcon className="mb-2 h-6 w-6 text-gold/85" aria-hidden="true" />
             <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-light">
-              MP4 {tag}
+              MP4 • {tag}
             </span>
           </div>
         )}

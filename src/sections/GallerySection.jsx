@@ -1,11 +1,31 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import {
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  Maximize2,
+  Moon,
+  Sunrise,
+  Warehouse,
+  Wheat,
+  X
+} from 'lucide-react';
 import { businessConfig } from '../config/businessConfig';
 import { useLanguage } from '../hooks/useLanguage';
 import { SectionHeader } from '../components/SectionHeader';
 import { PhotoPlaceholder } from '../components/MediaPlaceholder';
-import { StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
+import { RevealSection, StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
+
+const slotIcons = {
+  'main-gotha': Warehouse,
+  'buffalo-closeup': Camera,
+  'morning-gotha': Sunrise,
+  'night-gotha': Moon,
+  'daily-work': ClipboardList,
+  'pendh-melnyacha-photo': Wheat
+};
 
 export function GallerySection() {
   const { t } = useLanguage();
@@ -13,10 +33,17 @@ export function GallerySection() {
   const prefersReducedMotion = useReducedMotion();
 
   const items = t.gallery.items;
+  const featuredItem = items[0];
+  const remainingItems = items.slice(1);
+  const featuredMedia = businessConfig.media.gallery.find(
+    (entry) => entry.id === featuredItem?.id
+  );
+
   const activeItem = activeIndex !== null ? items[activeIndex] : null;
   const activeMedia =
     activeItem &&
     businessConfig.media.gallery.find((entry) => entry.id === activeItem.id);
+  const ActiveIcon = activeItem ? slotIcons[activeItem.id] || Camera : Camera;
 
   useEffect(() => {
     if (activeIndex === null) return undefined;
@@ -48,19 +75,75 @@ export function GallerySection() {
           subtitle={t.gallery.subheading}
         />
 
-        <StaggerContainer className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-          {items.map((item, idx) => {
+        {/* Featured Slot 1: Main Gotha Photo (Prominent Layout) */}
+        {featuredItem && (
+          <RevealSection className="mb-6 lg:mb-8">
+            <motion.button
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.995 }}
+              type="button"
+              onClick={() => setActiveIndex(0)}
+              className="group grid w-full grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-earth/25 bg-cream/35 p-4 sm:p-5 lg:grid-cols-12 lg:gap-8 lg:p-6 text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/80 hover:shadow-xl"
+            >
+              <div className="relative lg:col-span-7 overflow-hidden rounded-2xl">
+                <PhotoPlaceholder
+                  src={featuredMedia?.src || null}
+                  alt={featuredItem.title}
+                  badge={featuredItem.category}
+                  title={featuredItem.title}
+                  subtitle={featuredItem.description}
+                  aspectClass="aspect-[16/9]"
+                  icon={slotIcons[featuredItem.id] || Warehouse}
+                >
+                  <span
+                    className="pointer-events-none absolute inset-0 z-10 bg-forest-dark/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-offwhite/95 text-forest shadow-sm transition-transform duration-300 group-hover:scale-110">
+                    <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </PhotoPlaceholder>
+              </div>
+
+              <div className="lg:col-span-5 px-1 sm:px-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-offwhite px-3.5 py-1 text-xs font-semibold text-earth-dark">
+                  {t.gallery.featuredBadge}
+                </span>
+
+                <h3 className="mt-4 font-heading text-2xl sm:text-3xl font-bold text-forest group-hover:text-earth transition-colors duration-200">
+                  {featuredItem.title}
+                </h3>
+
+                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-forest/80">
+                  {featuredItem.description}
+                </p>
+
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest group-hover:text-earth transition-colors">
+                  <Maximize2 className="h-4 w-4 text-earth" aria-hidden="true" />
+                  {t.gallery.lightboxHint}
+                </span>
+              </div>
+            </motion.button>
+          </RevealSection>
+        )}
+
+        {/* Remaining 5 Balanced Photo Slots (2-up + 3-up on md/lg; 1-up on mobile) */}
+        <StaggerContainer className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-6 lg:gap-7">
+          {remainingItems.map((item, idx) => {
+            const actualIndex = idx + 1;
             const mediaEntry = businessConfig.media.gallery.find(
               (entry) => entry.id === item.id
             );
+            const SlotIcon = slotIcons[item.id] || Camera;
+            const spanClass = idx < 2 ? 'md:col-span-3' : 'md:col-span-2';
+            const aspectClass = idx < 2 ? 'aspect-[16/10]' : 'aspect-[4/3]';
 
             return (
-              <StaggerItem key={item.id}>
+              <StaggerItem key={item.id} className={spanClass}>
                 <motion.button
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-earth/20 bg-offwhite p-3 text-left shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/70 hover:shadow-card"
+                  onClick={() => setActiveIndex(actualIndex)}
+                  className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-earth/20 bg-offwhite p-3 text-left shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/70 hover:shadow-card"
                 >
                   <div className="relative w-full overflow-hidden rounded-2xl">
                     <PhotoPlaceholder
@@ -69,9 +152,9 @@ export function GallerySection() {
                       badge={item.category}
                       title={item.title}
                       subtitle={item.description}
-                      aspectClass={mediaEntry?.aspect || 'aspect-[4/3]'}
+                      aspectClass={aspectClass}
+                      icon={SlotIcon}
                     >
-                      {/* Subtle hover overlay */}
                       <span
                         className="pointer-events-none absolute inset-0 z-10 bg-forest-dark/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         aria-hidden="true"
@@ -82,13 +165,18 @@ export function GallerySection() {
                     </PhotoPlaceholder>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 px-2 pt-3 pb-1">
+                  <div className="flex flex-1 flex-col justify-between px-2 pt-3 pb-1">
                     <div>
                       <h3 className="text-base font-bold text-forest group-hover:text-earth transition-colors duration-200">
                         {item.title}
                       </h3>
-                      <p className="mt-0.5 text-xs text-forest/65">{t.gallery.lightboxHint}</p>
+                      <p className="mt-1 text-xs sm:text-sm text-forest/75 leading-relaxed">
+                        {item.description}
+                      </p>
                     </div>
+                    <p className="mt-2 text-xs font-medium text-earth/85">
+                      {t.gallery.lightboxHint}
+                    </p>
                   </div>
                 </motion.button>
               </StaggerItem>
@@ -156,6 +244,7 @@ export function GallerySection() {
                     title={activeItem.title}
                     subtitle={t.gallery.placeholderNotice}
                     aspectClass="aspect-[16/10]"
+                    icon={ActiveIcon}
                   />
                 </motion.div>
               </AnimatePresence>

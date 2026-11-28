@@ -170,7 +170,8 @@ export const translations = {
       eyebrow: 'छायाचित्र संग्रह',
       heading: 'आमच्या गोठ्यातील काही क्षण',
       subheading:
-        'गोठ्यातील वातावरण, म्हशींचे संगोपन आणि दैनंदिन दूध संकलनाची वास्तविक छायाचित्रे पाहण्यासाठी कार्डवर क्लिक करा.',
+        'आमच्या गोठ्याची मुख्य झलक आणि दैनंदिन कामकाजाची वास्तविक छायाचित्रे पाहण्यासाठी फोटोवर क्लिक करा.',
+      featuredBadge: 'मुख्य गोठा छायाचित्र',
       lightboxHint: 'मोठ्या स्वरूपात पाहण्यासाठी क्लिक करा',
       closeLabel: 'बंद करा',
       prevLabel: 'मागील छायाचित्र',
@@ -179,40 +180,40 @@ export const translations = {
         'येथे गोठ्याचे मूळ छायाचित्र जोडले जाईल. कोणतेही बनावट किंवा स्टॉक फोटो वापरलेले नाहीत.',
       items: [
         {
-          id: 'gallery-1',
-          title: 'सकाळच्या गोठ्यातील वातावरण',
-          category: 'गोठा परिसर',
-          description: 'सकाळच्या वेळी गोठ्यातील शांत व स्वच्छ परिसराचे दृश्य.'
+          id: 'main-gotha',
+          title: 'मुख्य गोठ्याचा फोटो',
+          category: 'संपूर्ण गोठा परिसर',
+          description: 'मामा भांजे डेअरीच्या संपूर्ण गोठ्याचे मुख्य व विस्तीर्ण दृश्य.'
         },
         {
-          id: 'gallery-2',
-          title: 'म्हशींची निगा व संगोपन',
-          category: 'पशुपालन',
-          description: 'म्हशींच्या आहाराची व आरोग्याची दररोजची काळजी.'
+          id: 'buffalo-closeup',
+          title: 'म्हशीचा जवळून फोटो',
+          category: 'म्हशींचे संगोपन',
+          description: 'गोठ्यातील म्हशीचे जवळून घेतलेले स्पष्ट व नैसर्गिक छायाचित्र.'
         },
         {
-          id: 'gallery-3',
-          title: 'स्वच्छ दूध संकलन व्यवस्था',
-          category: 'दूध संकलन',
-          description: 'स्वच्छ भांड्यांमध्ये ताज्या दुधाचे संकलन.'
+          id: 'morning-gotha',
+          title: 'सकाळच्या गोठ्याचा फोटो',
+          category: 'सकाळचे वातावरण',
+          description: 'सकाळच्या वेळेतील गोठ्यातील ताजेतवाने व स्वच्छ वातावरण.'
         },
         {
-          id: 'gallery-4',
-          title: 'चारा व पाणी व्यवस्थापन',
-          category: 'दैनंदिन कामकाज',
-          description: 'म्हशींसाठी पौष्टिक चारा व स्वच्छ पाण्याची व्यवस्था.'
+          id: 'night-gotha',
+          title: 'रात्रीच्या गोठ्याचा फोटो',
+          category: 'रात्रीची व्यवस्था',
+          description: 'रात्रीच्या वेळी गोठ्यातील शांत व सुरक्षित व्यवस्था.'
         },
         {
-          id: 'gallery-5',
-          title: 'गोठा व परिसराची स्वच्छता',
-          category: 'गोठा परिसर',
-          description: 'नियमित स्वच्छता व हवेशीर गोठा रचना.'
+          id: 'daily-work',
+          title: 'गोठ्यातील दैनंदिन कामकाज',
+          category: 'नियमित कामकाज',
+          description: 'दररोजच्या गोठा व्यवस्थापनातील आणि दूध कामातील प्रत्यक्ष क्षण.'
         },
         {
-          id: 'gallery-6',
-          title: 'पुरवठ्याची पूर्वतयारी',
-          category: 'दूध पुरवठा',
-          description: 'ग्राहकांपर्यंत पोहोचण्यापूर्वीची दूध संकलन तयारी.'
+          id: 'pendh-melnyacha-photo',
+          title: 'पेंढा मळण्याचा फोटो',
+          category: 'चारा तयारी',
+          description: 'म्हशींसाठी सुका चारा (पेंढा) मळण्याच्या कामाचे छायाचित्र.'
         }
       ]
     },
@@ -220,34 +221,53 @@ export const translations = {
       eyebrow: 'व्हिडिओ झलक',
       heading: 'आमचा दुग्धव्यवसाय जवळून पाहा',
       subheading:
-        'आमच्या गोठ्यातील कामकाज, म्हशींची निगा आणि दूध संकलन प्रक्रियेचे वास्तविक व्हिडिओ येथे पाहा (MP4 समर्थित).',
+        'गोठ्याची ३६०° सफर, दूध काढण्याची प्रक्रिया, चारा व्यवस्थापन आणि दैनंदिन कामकाजाचे वास्तविक व्हिडिओ (MP4 समर्थित).',
+      featuredBadge: 'विशेष ३६०° व्हिडिओ',
       playLabel: 'व्हिडिओ पहा',
       placeholderNote: 'MP4 व्हिडिओ फाइल जोडल्यानंतर येथे थेट व्हिडिओ प्ले होईल.',
       closeLabel: 'व्हिडिओ बंद करा',
       items: [
         {
-          id: 'video-farm-intro',
-          tag: 'व्हिडिओ ०१',
-          title: 'गोठ्याचा परिचय',
-          description: 'आमच्या पारंपरिक म्हशीच्या गोठ्याची आणि कामकाजाची संपूर्ण ओळख.'
+          id: 'video-360-gotha',
+          tag: '३६०° सफर',
+          title: 'गोठ्याची 360° व्हिडिओ सफर',
+          description: 'संपूर्ण मामा भांजे म्हशीच्या गोठ्याची ३६० अंश कोनातून प्रत्यक्ष सफर.'
         },
         {
-          id: 'video-buffaloes',
+          id: 'video-milking',
           tag: 'व्हिडिओ ०२',
-          title: 'गोठ्यातील म्हशी',
-          description: 'म्हशींचे संगोपन, चारा व शांत गोठा परिसराचे दृश्य.'
+          title: 'दूध काढतानाचा व्हिडिओ',
+          description: 'स्वच्छ वातावरणात म्हशीचे ताजे दूध काढण्याची प्रत्यक्ष प्रक्रिया.'
         },
         {
-          id: 'video-milk-collection',
+          id: 'video-buffalo',
           tag: 'व्हिडिओ ०३',
-          title: 'ताज्या दुधाचे संकलन',
-          description: 'स्वच्छ वातावरणात होणारी दूध संकलन प्रक्रिया.'
+          title: 'म्हशींचा व्हिडिओ',
+          description: 'गोठ्यातील म्हशींची निगा, आरोग्य आणि शांत परिसराचे दृश्य.'
         },
         {
-          id: 'video-daily-routine',
+          id: 'video-fodder-feeding',
           tag: 'व्हिडिओ ०४',
-          title: 'दैनंदिन दुग्धव्यवसाय कार्यपद्धती',
-          description: 'सकाळपासून संध्याकाळपर्यंतच्या गोठा व्यवस्थापनाची झलक.'
+          title: 'चारा टाकतानाचा व्हिडिओ',
+          description: 'म्हशींना दररोज चारा व खुराक देण्याच्या कामाचे दृश्य.'
+        },
+        {
+          id: 'video-pendh-melnyacha',
+          tag: 'व्हिडिओ ०५',
+          title: 'पेंढा मळण्याचा व्हिडिओ',
+          description: 'म्हशींसाठी पेंढा व चारा तयार करण्याच्या प्रक्रियेचा व्हिडिओ.'
+        },
+        {
+          id: 'video-gotha-cleaning',
+          tag: 'व्हिडिओ ०६',
+          title: 'गोठ्याच्या स्वच्छतेचा व्हिडिओ',
+          description: 'गोठ्याची नियमित स्वच्छता आणि देखभाल कामाची झलक.'
+        },
+        {
+          id: 'video-daily-activities',
+          tag: 'व्हिडिओ ०७',
+          title: 'गोठ्यातील दैनंदिन कामकाज',
+          description: 'सकाळपासून संध्याकाळपर्यंतच्या दैनंदिन गोठा कामकाजाचा व्हिडिओ.'
         }
       ]
     },
@@ -535,10 +555,11 @@ export const translations = {
       ]
     },
     gallery: {
-      eyebrow: 'Visual Archive',
+      eyebrow: 'Photo Gallery',
       heading: 'Moments From Our Farm',
       subheading:
-        'Click any photo frame to preview it in full lightbox view. Replace placeholders with your own genuine farm photography.',
+        'Click any photo slot to preview it in full lightbox view. Genuine dairy farm photographs will replace each slot.',
+      featuredBadge: 'Featured Farm View',
       lightboxHint: 'Click to open full preview',
       closeLabel: 'Close preview',
       prevLabel: 'Previous photo',
@@ -547,75 +568,94 @@ export const translations = {
         'Reserved for genuine farm photography. No stock or AI-generated images are used.',
       items: [
         {
-          id: 'gallery-1',
-          title: 'Morning Farm Atmosphere',
-          category: 'Farm Environment',
-          description: 'Early morning calm and clean surroundings at the dairy shed.'
+          id: 'main-gotha',
+          title: 'Main Gotha Photo',
+          category: 'Complete Dairy Farm',
+          description: 'Prominent wide view showcasing the entire MAMA BHANJE dairy farm.'
         },
         {
-          id: 'gallery-2',
-          title: 'Buffalo Care & Feeding',
-          category: 'Livestock Care',
-          description: 'Daily attention to nutrition, comfort, and animal wellbeing.'
+          id: 'buffalo-closeup',
+          title: 'Buffalo Close-up Photo',
+          category: 'Dairy Livestock',
+          description: 'Clear close-up photograph highlighting the natural appearance of our buffalo.'
         },
         {
-          id: 'gallery-3',
-          title: 'Clean Milk Collection',
-          category: 'Milk Collection',
-          description: 'Fresh buffalo milk collected into clean dairy vessels.'
+          id: 'morning-gotha',
+          title: 'Morning Gotha Photo',
+          category: 'Morning Routine',
+          description: 'Fresh, peaceful early morning atmosphere across the dairy farm.'
         },
         {
-          id: 'gallery-4',
-          title: 'Fodder & Water Routine',
-          category: 'Daily Operations',
-          description: 'Consistent daily schedule for fodder and clean drinking water.'
+          id: 'night-gotha',
+          title: 'Night Gotha Photo',
+          category: 'Night Care',
+          description: 'Calm and well-lit evening and night environment at the dairy shed.'
         },
         {
-          id: 'gallery-5',
-          title: 'Shed Cleanliness',
-          category: 'Farm Environment',
-          description: 'Organized upkeep and ventilated housing for the herd.'
+          id: 'daily-work',
+          title: 'Daily Work Photo',
+          category: 'Farm Operations',
+          description: 'Regular everyday dairy farm work and livestock handling.'
         },
         {
-          id: 'gallery-6',
-          title: 'Dispatch Preparation',
-          category: 'Milk Supply',
-          description: 'Preparing fresh milk batches for household and shop buyers.'
+          id: 'pendh-melnyacha-photo',
+          title: 'Pendh Melnyacha Photo',
+          category: 'Fodder Preparation',
+          description: 'Dry fodder preparation and threshing activity for the dairy herd.'
         }
       ]
     },
     videos: {
-      eyebrow: 'Video Showcase',
+      eyebrow: 'Video Gallery',
       heading: 'Watch Our Dairy Up Close',
       subheading:
-        'Reusable MP4 video slots showcasing our farm introduction, buffaloes, milk collection, and daily dairy operations.',
+        'Dedicated video slots featuring our 360° dairy tour, milking process, feeding, cleaning, and daily farm activities (MP4 supported).',
+      featuredBadge: 'Featured 360° Tour',
       playLabel: 'Watch Video',
       placeholderNote: 'Connect your MP4 video file in businessConfig.js to play directly here.',
       closeLabel: 'Close video player',
       items: [
         {
-          id: 'video-farm-intro',
-          tag: 'Video 01',
-          title: 'Farm Introduction',
-          description: 'An authentic walkthrough of our traditional buffalo dairy farm.'
+          id: 'video-360-gotha',
+          tag: '360° Tour',
+          title: '360° Gotha Video',
+          description: 'Immersive 360-degree video tour covering the entire MAMA BHANJE dairy farm.'
         },
         {
-          id: 'video-buffaloes',
+          id: 'video-milking',
           tag: 'Video 02',
-          title: 'Our Dairy Buffaloes',
-          description: 'See how our buffaloes are housed, fed, and cared for daily.'
+          title: 'Milk Milking Video',
+          description: 'Authentic buffalo milking process carried out cleanly on the farm.'
         },
         {
-          id: 'video-milk-collection',
+          id: 'video-buffalo',
           tag: 'Video 03',
-          title: 'Milk Collection Process',
-          description: 'Clean and attentive milk collection carried out every day.'
+          title: 'Buffalo Video',
+          description: 'Our buffaloes in their calm, traditional dairy farm environment.'
         },
         {
-          id: 'video-daily-routine',
+          id: 'video-fodder-feeding',
           tag: 'Video 04',
-          title: 'Daily Dairy Operations',
-          description: 'From morning care to evening routines across the farm.'
+          title: 'Fodder Feeding Video',
+          description: 'Daily routine of serving nutritious fodder to the buffaloes.'
+        },
+        {
+          id: 'video-pendh-melnyacha',
+          tag: 'Video 05',
+          title: 'Pendh Melnyacha Video',
+          description: 'Traditional preparation and handling of dry fodder for the farm.'
+        },
+        {
+          id: 'video-gotha-cleaning',
+          tag: 'Video 06',
+          title: 'Gotha Cleaning Video',
+          description: 'Regular cleaning, washing, and maintenance of the dairy shed.'
+        },
+        {
+          id: 'video-daily-activities',
+          tag: 'Video 07',
+          title: 'Daily Farm Activities Video',
+          description: 'Everyday dairy farm operations from morning care to evening routine.'
         }
       ]
     },

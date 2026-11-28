@@ -1,16 +1,44 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Film, X } from 'lucide-react';
+import {
+  Clock,
+  Droplets,
+  Film,
+  Orbit,
+  Play,
+  Sparkles,
+  Sprout,
+  Wheat,
+  X
+} from 'lucide-react';
 import { businessConfig } from '../config/businessConfig';
 import { useLanguage } from '../hooks/useLanguage';
 import { SectionHeader } from '../components/SectionHeader';
 import { VideoPlaceholder } from '../components/MediaPlaceholder';
-import { StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
+import { RevealSection, StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
+
+const videoIcons = {
+  'video-360-gotha': Orbit,
+  'video-milking': Droplets,
+  'video-buffalo': Film,
+  'video-fodder-feeding': Sprout,
+  'video-pendh-melnyacha': Wheat,
+  'video-gotha-cleaning': Sparkles,
+  'video-daily-activities': Clock
+};
 
 export function VideoSection() {
   const { t } = useLanguage();
   const [activeVideo, setActiveVideo] = useState(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const items = t.videos.items;
+  const featuredItem = items[0];
+  const remainingItems = items.slice(1);
+  const featuredMedia = businessConfig.media.videos.find(
+    (entry) => entry.id === featuredItem?.id
+  );
+  const FeaturedIcon = featuredItem ? videoIcons[featuredItem.id] || Orbit : Orbit;
 
   useEffect(() => {
     if (!activeVideo) return undefined;
@@ -25,6 +53,14 @@ export function VideoSection() {
     };
   }, [activeVideo]);
 
+  const openVideo = (item, mediaEntry) => {
+    setActiveVideo({
+      ...item,
+      src: mediaEntry?.src || null,
+      poster: mediaEntry?.poster || null
+    });
+  };
+
   return (
     <section
       id="videos"
@@ -37,11 +73,86 @@ export function VideoSection() {
           subtitle={t.videos.subheading}
         />
 
-        <StaggerContainer className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 xl:grid-cols-4 lg:gap-7">
-          {t.videos.items.map((item) => {
+        {/* Featured Slot 1: 360° Gotha Video */}
+        {featuredItem && (
+          <RevealSection className="mb-6 lg:mb-8">
+            <div className="group grid w-full grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-earth/25 bg-offwhite p-4 sm:p-5 lg:grid-cols-12 lg:gap-8 lg:p-6 shadow-card transition-all duration-300 hover:border-gold/80">
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-forest-dark text-offwhite lg:col-span-7">
+                {featuredMedia?.src ? (
+                  <video
+                    src={featuredMedia.src}
+                    poster={featuredMedia.poster || undefined}
+                    preload="metadata"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    aria-label={featuredItem.title}
+                  />
+                ) : (
+                  <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center transition-transform duration-500 group-hover:scale-[1.02]">
+                    <div
+                      className="pointer-events-none absolute inset-3 rounded-xl border border-dashed border-gold/35"
+                      aria-hidden="true"
+                    />
+                    <FeaturedIcon className="mb-2.5 h-8 w-8 text-gold-light" aria-hidden="true" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-gold-light">
+                      MP4 • {featuredItem.tag}
+                    </span>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => openVideo(featuredItem, featuredMedia)}
+                  aria-label={`${t.videos.playLabel}: ${featuredItem.title}`}
+                  className="absolute inset-0 flex items-center justify-center bg-forest-dark/25 transition-colors duration-300 group-hover:bg-forest-dark/40"
+                >
+                  <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-gold text-forest-dark shadow-gold transition-transform duration-300 group-hover:scale-110">
+                    <span
+                      className="pointer-events-none absolute inset-0 rounded-full border-2 border-gold-light/70 opacity-0 transition-all duration-500 group-hover:scale-125 group-hover:opacity-60"
+                      aria-hidden="true"
+                    />
+                    <Play className="ml-0.5 h-7 w-7 fill-current" aria-hidden="true" />
+                  </span>
+                </button>
+              </div>
+
+              <div className="lg:col-span-5 px-1 sm:px-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-cream/60 px-3.5 py-1 text-xs font-semibold text-earth-dark">
+                  <Orbit className="h-3.5 w-3.5 text-earth" aria-hidden="true" />
+                  {t.videos.featuredBadge}
+                </span>
+
+                <h3 className="mt-4 font-heading text-2xl sm:text-3xl font-bold text-forest">
+                  {featuredItem.title}
+                </h3>
+
+                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-forest/80">
+                  {featuredItem.description}
+                </p>
+
+                <div className="mt-6">
+                  <motion.button
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                    type="button"
+                    onClick={() => openVideo(featuredItem, featuredMedia)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm sm:text-base font-semibold text-offwhite shadow-soft transition-colors duration-200 hover:bg-forest-dark"
+                  >
+                    <Play className="h-4 w-4 text-gold-light fill-current" aria-hidden="true" />
+                    <span>{t.videos.playLabel}</span>
+                  </motion.button>
+                </div>
+              </div>
+            </div>
+          </RevealSection>
+        )}
+
+        {/* Remaining 6 Video Slots (3-up on lg, 2-up on sm, 1-up on mobile) */}
+        <StaggerContainer className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {remainingItems.map((item) => {
             const mediaEntry = businessConfig.media.videos.find(
               (entry) => entry.id === item.id
             );
+            const SlotIcon = videoIcons[item.id] || Film;
 
             return (
               <StaggerItem key={item.id}>
@@ -52,13 +163,8 @@ export function VideoSection() {
                   title={item.title}
                   description={item.description}
                   playLabel={t.videos.playLabel}
-                  onPlay={() =>
-                    setActiveVideo({
-                      ...item,
-                      src: mediaEntry?.src || null,
-                      poster: mediaEntry?.poster || null
-                    })
-                  }
+                  icon={SlotIcon}
+                  onPlay={() => openVideo(item, mediaEntry)}
                 />
               </StaggerItem>
             );
@@ -116,8 +222,8 @@ export function VideoSection() {
                     src={activeVideo.src}
                     poster={activeVideo.poster || undefined}
                     controls
-                    autoPlay
                     playsInline
+                    preload="metadata"
                     className="h-full w-full object-contain"
                   />
                 </div>

@@ -118,18 +118,21 @@ export const businessConfig = {
       { id: 'daily-operations', src: null }
     ],
     gallery: [
-      { id: 'gallery-1', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'gallery-2', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'gallery-3', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'gallery-4', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'gallery-5', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'gallery-6', src: null, aspect: 'aspect-[4/3]' }
+      { id: 'main-gotha', src: null, aspect: 'aspect-[16/9]' },
+      { id: 'buffalo-closeup', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'morning-gotha', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'night-gotha', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'daily-work', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'pendh-melnyacha-photo', src: null, aspect: 'aspect-[4/3]' }
     ],
     videos: [
-      { id: 'video-farm-intro', src: null, poster: null },
-      { id: 'video-buffaloes', src: null, poster: null },
-      { id: 'video-milk-collection', src: null, poster: null },
-      { id: 'video-daily-routine', src: null, poster: null }
+      { id: 'video-360-gotha', src: null, poster: null },
+      { id: 'video-milking', src: null, poster: null },
+      { id: 'video-buffalo', src: null, poster: null },
+      { id: 'video-fodder-feeding', src: null, poster: null },
+      { id: 'video-pendh-melnyacha', src: null, poster: null },
+      { id: 'video-gotha-cleaning', src: null, poster: null },
+      { id: 'video-daily-activities', src: null, poster: null }
     ]
   }
 };
