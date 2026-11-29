@@ -13,6 +13,7 @@ export function PhotoPlaceholder({
   subtitle,
   aspectClass = 'aspect-[4/3]',
   variant = 'photo', // 'photo' | 'portrait' | 'dark'
+  fit = 'cover', // 'cover' | 'contain'
   icon: CustomIcon,
   className = '',
   imageClassName = '',
@@ -27,7 +28,9 @@ export function PhotoPlaceholder({
           src={src}
           alt={alt || title || 'Dairy farm photograph'}
           loading="lazy"
-          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${imageClassName}`}
+          className={`h-full w-full ${
+            fit === 'contain' ? 'object-contain' : 'object-cover'
+          } transition-transform duration-500 group-hover:scale-[1.03] ${imageClassName}`}
         />
         {children}
       </div>
@@ -141,12 +144,28 @@ export function VideoPlaceholder({
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-earth/20 bg-offwhite shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card hover:border-gold/70">
       <div className="relative aspect-video w-full overflow-hidden bg-forest-dark text-offwhite">
-        {src ? (
+        {poster ? (
+          <>
+            <img
+              src={poster}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover opacity-35 blur-md scale-110"
+            />
+            <img
+              src={poster}
+              alt={title}
+              loading="lazy"
+              decoding="async"
+              className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </>
+        ) : src ? (
           <video
             src={src}
-            poster={poster || undefined}
             preload="metadata"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
             aria-label={title}
           />
         ) : (

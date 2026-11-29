@@ -1,6 +1,9 @@
 import ownerPortraitImg from '../assets/images/nagesh-andhale.jpg';
 import aboutMilkCansImg from '../assets/images/nagesh-milk-cans.jpg';
 import officialLogoImg from '../assets/images/mama-bhanje-logo-web.jpg';
+import nightGothaImg from '../assets/images/night-gotha.jpg';
+import gothaCinematicPosterImg from '../assets/images/gotha-cinematic-poster.jpg';
+import gothaCinematicVideo from '../assets/videos/gotha-cinematic.mp4';
 
 /**
  * CENTRALIZED BUSINESS & MEDIA CONFIGURATION
@@ -121,12 +124,18 @@ export const businessConfig = {
       { id: 'main-gotha', src: null, aspect: 'aspect-[16/9]' },
       { id: 'buffalo-closeup', src: null, aspect: 'aspect-[4/3]' },
       { id: 'morning-gotha', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'night-gotha', src: null, aspect: 'aspect-[4/3]' },
+      { id: 'night-gotha', src: nightGothaImg, aspect: 'aspect-[4/3]', fit: 'contain' },
       { id: 'daily-work', src: null, aspect: 'aspect-[4/3]' },
       { id: 'pendh-melnyacha-photo', src: null, aspect: 'aspect-[4/3]' }
     ],
     videos: [
       { id: 'video-360-gotha', src: null, poster: null },
+      {
+        id: 'video-cinematic-gotha',
+        src: gothaCinematicVideo,
+        poster: gothaCinematicPosterImg,
+        duration: '0:35'
+      },
       { id: 'video-milking', src: null, poster: null },
       { id: 'video-buffalo', src: null, poster: null },
       { id: 'video-fodder-feeding', src: null, poster: null },

@@ -49,7 +49,7 @@ export const translations = {
         specNote: 'शिफारस केलेले प्रमाण: १६:९ वाइडस्क्रीन • मूळ छायाचित्र / व्हिडिओ'
       },
       whatsappOrderMessage:
-        'नमस्कार, मला MAMA BHANJE कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
+        'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
     },
     about: {
       eyebrow: 'मामा भांजे — आमची ओळख',
@@ -88,7 +88,7 @@ export const translations = {
       ctaContact: 'दुधासाठी संपर्क साधा',
       ctaWhatsApp: 'दूध खरेदीसाठी WhatsApp करा',
       whatsappMessage:
-        'नमस्कार, मला MAMA BHANJE कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
+        'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
       placeholder: {
         badge: 'मालकाचे छायाचित्र जागा',
         title: 'मालकाचे पोर्ट्रेट छायाचित्र',
@@ -112,7 +112,7 @@ export const translations = {
           audience: 'घरगुती ग्राहक आणि स्थानिक कुटुंबे',
           cta: 'दूध खरेदीसाठी WhatsApp करा',
           whatsappMessage:
-            'नमस्कार, मला MAMA BHANJE कडून घरगुती वापरासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
+            'नमस्कार, मला मामा भांजे कडून घरगुती वापरासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
         },
         {
           id: 'wholesale',
@@ -125,7 +125,7 @@ export const translations = {
             'हॉटेल्स, लॉजेस, रेस्टॉरंट्स, चहाची दुकाने, कॅफे, बेकरी, मिठाईची दुकाने, किराणा दुकाने आणि स्थानिक किरकोळ विक्रेते',
           cta: 'दूध खरेदीसाठी WhatsApp करा',
           whatsappMessage:
-            'नमस्कार, मला MAMA BHANJE कडून माझ्या दुकानासाठी / व्यवसायासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
+            'नमस्कार, मला मामा भांजे कडून माझ्या दुकानासाठी / व्यवसायासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
         }
       ]
     },
@@ -201,6 +201,7 @@ export const translations = {
           id: 'night-gotha',
           title: 'रात्रीच्या गोठ्याचा फोटो',
           category: 'रात्रीची व्यवस्था',
+          alt: 'मामा भांजे डेअरी — रात्रीच्या गोठ्याचा फोटो, रात्रीच्या वेळी गोठ्यातील शांत व सुरक्षित व्यवस्था',
           description: 'रात्रीच्या वेळी गोठ्यातील शांत व सुरक्षित व्यवस्था.'
         },
         {
@@ -229,9 +230,16 @@ export const translations = {
       items: [
         {
           id: 'video-360-gotha',
-          tag: '३६०° सफर',
+          tag: 'विशेष ३६०° व्हिडिओ',
           title: 'गोठ्याची 360° व्हिडिओ सफर',
           description: 'संपूर्ण मामा भांजे म्हशीच्या गोठ्याची ३६० अंश कोनातून प्रत्यक्ष सफर.'
+        },
+        {
+          id: 'video-cinematic-gotha',
+          tag: 'विशेष सिनेमॅटिक व्हिडिओ',
+          title: 'गोठ्याचा सिनेमॅटिक व्हिडिओ',
+          description:
+            'मामा भांजे म्हशीच्या गोठ्याचे सुंदर दृश्य आणि गोठ्यातील वातावरणाची खास सिनेमॅटिक झलक.'
         },
         {
           id: 'video-milking',
@@ -292,7 +300,7 @@ export const translations = {
       ctaPrimary: 'दुधासाठी संपर्क साधा',
       ctaWhatsApp: 'दूध खरेदीसाठी WhatsApp करा',
       whatsappMessage:
-        'नमस्कार, मला MAMA BHANJE कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
+        'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
       mediaPlaceholder: {
         badge: 'व्यावसायिक दूध पुरवठा छायाचित्र जागा',
         title: 'घाऊक दूध संकलन व पुरवठा तयारी',
@@ -366,7 +374,7 @@ export const translations = {
         'आपली चौकशी WhatsApp साठी तयार झाली आहे. नवीन टॅबमध्ये WhatsApp उघडले नसेल तर खालील बटणावर क्लिक करा.',
       openWhatsAppFallback: 'WhatsApp पुन्हा उघडा',
       whatsappDefaultGreeting:
-        'नमस्कार, मला MAMA BHANJE कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
+        'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
     },
     footer: {
       motto: 'आपला विश्वास, आमची परंपरा!',
@@ -589,6 +597,7 @@ export const translations = {
           id: 'night-gotha',
           title: 'Night Gotha Photo',
           category: 'Night Care',
+          alt: 'MAMA BHANJE Dairy — Night Gotha Photo showing calm and safe night environment',
           description: 'Calm and well-lit evening and night environment at the dairy shed.'
         },
         {
@@ -617,9 +626,16 @@ export const translations = {
       items: [
         {
           id: 'video-360-gotha',
-          tag: '360° Tour',
+          tag: 'Featured 360° Tour',
           title: '360° Gotha Video',
           description: 'Immersive 360-degree video tour covering the entire MAMA BHANJE dairy farm.'
+        },
+        {
+          id: 'video-cinematic-gotha',
+          tag: 'Featured Cinematic Video',
+          title: 'Cinematic Gotha Video',
+          description:
+            'A scenic cinematic glimpse of the MAMA BHANJE buffalo dairy farm and its peaceful atmosphere.'
         },
         {
           id: 'video-milking',

@@ -148,11 +148,13 @@ export function GallerySection() {
                   <div className="relative w-full overflow-hidden rounded-2xl">
                     <PhotoPlaceholder
                       src={mediaEntry?.src || null}
-                      alt={item.title}
+                      alt={item.alt || item.title}
                       badge={item.category}
                       title={item.title}
                       subtitle={item.description}
                       aspectClass={aspectClass}
+                      fit={mediaEntry?.fit || 'cover'}
+                      className={mediaEntry?.fit === 'contain' ? '!bg-forest-dark' : ''}
                       icon={SlotIcon}
                     >
                       <span
@@ -167,6 +169,11 @@ export function GallerySection() {
 
                   <div className="flex flex-1 flex-col justify-between px-2 pt-3 pb-1">
                     <div>
+                      {mediaEntry?.src && (
+                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-earth mb-1">
+                          {item.category}
+                        </span>
+                      )}
                       <h3 className="text-base font-bold text-forest group-hover:text-earth transition-colors duration-200">
                         {item.title}
                       </h3>
@@ -239,11 +246,13 @@ export function GallerySection() {
                 >
                   <PhotoPlaceholder
                     src={activeMedia?.src || null}
-                    alt={activeItem.title}
+                    alt={activeItem.alt || activeItem.title}
                     badge={activeItem.category}
                     title={activeItem.title}
                     subtitle={t.gallery.placeholderNotice}
-                    aspectClass="aspect-[16/10]"
+                    aspectClass={activeMedia?.src ? 'aspect-[4/3] sm:aspect-[16/10]' : 'aspect-[16/10]'}
+                    fit={activeMedia?.src ? 'contain' : 'cover'}
+                    className={activeMedia?.src ? '!bg-forest-dark' : ''}
                     icon={ActiveIcon}
                   />
                 </motion.div>
