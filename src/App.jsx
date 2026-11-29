@@ -9,7 +9,6 @@ import { AboutSection } from './sections/AboutSection';
 import { OwnerSection } from './sections/OwnerSection';
 import { ProductsSection } from './sections/ProductsSection';
 import { FarmSection } from './sections/FarmSection';
-import { GallerySection } from './sections/GallerySection';
 import { VideoSection } from './sections/VideoSection';
 import { WholesaleSection } from './sections/WholesaleSection';
 import { WhyChooseUsSection } from './sections/WhyChooseUsSection';
@@ -41,7 +40,6 @@ export default function App() {
             <OwnerSection />
             <ProductsSection onSelectEnquiryType={handleSelectEnquiryType} />
             <FarmSection />
-            <GallerySection />
             <VideoSection />
             <WholesaleSection onSelectEnquiryType={handleSelectEnquiryType} />
             <WhyChooseUsSection />

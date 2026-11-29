@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Building2, MapPin, MessageCircle, PhoneCall } from 'lucide-react';
+import { ArrowRight, Building2, MessageCircle, PhoneCall } from 'lucide-react';
 import { businessConfig, buildWhatsAppUrl } from '../config/businessConfig';
 import { useLanguage } from '../hooks/useLanguage';
 import { PhotoPlaceholder } from '../components/MediaPlaceholder';
@@ -7,7 +7,7 @@ import { PhotoPlaceholder } from '../components/MediaPlaceholder';
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 export function HeroSection({ onSelectEnquiryType }) {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const { hero } = businessConfig.media;
 
@@ -60,9 +60,8 @@ export function HeroSection({ onSelectEnquiryType }) {
           <div className="lg:col-span-6">
             <motion.div
               {...fadeProps(0.04, 10)}
-              className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-earth/25 bg-cream/70 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-earth-dark"
+              className="mb-4 inline-flex max-w-full items-center rounded-full border border-earth/25 bg-cream/70 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-earth-dark"
             >
-              <MapPin className="h-3.5 w-3.5 text-earth shrink-0" aria-hidden="true" />
               <span className="break-words">{t.hero.eyebrow}</span>
             </motion.div>
 
@@ -161,15 +160,15 @@ export function HeroSection({ onSelectEnquiryType }) {
               </>
             )}
 
-            <div className="relative rounded-3xl border border-earth/20 bg-offwhite p-2.5 sm:p-3.5 shadow-card transition-shadow duration-300 hover:shadow-xl">
+            <div className="group relative rounded-3xl border border-earth/20 bg-offwhite p-2.5 sm:p-3.5 shadow-card transition-shadow duration-300 hover:shadow-xl">
               {hero.type === 'video' && hero.src ? (
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-forest-dark">
+                <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-gold/30 bg-forest-dark">
                   <video
                     src={hero.src}
                     poster={hero.poster || undefined}
                     controls
                     playsInline
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-center"
                   />
                 </div>
               ) : (
@@ -179,15 +178,16 @@ export function HeroSection({ onSelectEnquiryType }) {
                   badge={t.hero.mediaPlaceholder.badge}
                   title={t.hero.mediaPlaceholder.title}
                   subtitle={t.hero.mediaPlaceholder.subtitle}
-                  aspectClass="aspect-[16/10]"
+                  aspectClass="aspect-video"
+                  className="border-gold/35 shadow-sm"
+                  imageClassName="object-center"
                 />
               )}
 
-              {/* Subtle bottom spec strip */}
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-forest/70">
-                <span>{t.hero.mediaPlaceholder.specNote}</span>
-                <span className="font-semibold text-earth">
-                  {businessConfig.shortLocation[language]}
+              {/* Subtle bottom caption strip */}
+              <div className="mt-2.5 px-2 pb-1 text-xs text-forest/75">
+                <span className="font-medium text-forest/85">
+                  {hero.src ? t.hero.mediaPlaceholder.title : t.hero.mediaPlaceholder.specNote}
                 </span>
               </div>
             </div>

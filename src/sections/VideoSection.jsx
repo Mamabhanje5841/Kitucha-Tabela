@@ -7,7 +7,6 @@ import {
   Film,
   Orbit,
   Play,
-  Sparkles,
   Sprout,
   Wheat,
   X
@@ -22,10 +21,8 @@ const videoIcons = {
   'video-360-gotha': Orbit,
   'video-cinematic-gotha': Clapperboard,
   'video-milking': Droplets,
-  'video-buffalo': Film,
   'video-fodder-feeding': Sprout,
   'video-pendh-melnyacha': Wheat,
-  'video-gotha-cleaning': Sparkles,
   'video-daily-activities': Clock
 };
 
@@ -125,6 +122,13 @@ export function VideoSection() {
                       </div>
                     )}
 
+                    {mediaEntry?.badge360 && (
+                      <span className="absolute top-3 left-3 z-20 inline-flex items-center gap-1 rounded-full bg-forest/90 px-3 py-1 text-xs font-bold tracking-wide text-gold-light border border-gold/60 shadow-sm">
+                        <Orbit className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{mediaEntry.badge360}</span>
+                      </span>
+                    )}
+
                     {mediaEntry?.duration && (
                       <span className="absolute bottom-3 right-3 z-20 rounded-full bg-forest-dark/85 px-2.5 py-0.5 text-xs font-semibold text-offwhite border border-gold/40">
                         {mediaEntry.duration}
@@ -182,8 +186,8 @@ export function VideoSection() {
           })}
         </StaggerContainer>
 
-        {/* Rows 2 & 3: 6 Video Cards (3 cards per row on lg+, 2 per row on sm/md, 1 on mobile) */}
-        <StaggerContainer className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        {/* Row 2: 4 Regular Video Cards (4 per row on lg+, 2x2 on sm/md, 1 on mobile) */}
+        <StaggerContainer className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
           {remainingItems.map((item) => {
             const mediaEntry = businessConfig.media.videos.find(
               (entry) => entry.id === item.id

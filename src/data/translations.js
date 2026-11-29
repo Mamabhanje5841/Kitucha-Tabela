@@ -7,9 +7,8 @@ export const translations = {
       links: [
         { id: 'home', label: 'मुख्यपृष्ठ' },
         { id: 'about', label: 'आमच्याबद्दल' },
-        { id: 'farm', label: 'आमचा गोठा' },
+        { id: 'farm', label: 'फोटो गॅलरी' },
         { id: 'products', label: 'आमची उत्पादने' },
-        { id: 'gallery', label: 'फोटो गॅलरी' },
         { id: 'videos', label: 'व्हिडिओ' },
         { id: 'wholesale', label: 'घाऊक दूध पुरवठा' },
         { id: 'contact', label: 'संपर्क' }
@@ -107,113 +106,103 @@ export const translations = {
           tag: 'घरगुती ग्राहकांसाठी',
           title: 'ताजे म्हशीचे दूध',
           description:
-            'दैनिक घरगुती वापरासाठी शुद्ध व ताजे म्हशीचे दूध. चहा, दही, तूप आणि दैनंदिन आहारासाठी उपयुक्त थेट दूध पुरवठा.',
+            'घरातील रोजच्या वापरासाठी म्हशीचे ताजे दूध. चहा, कॉफी आणि दैनंदिन आहारासाठी उपयुक्त.',
           audienceLabel: 'उपयुक्त कोणासाठी:',
-          audience: 'घरगुती ग्राहक आणि स्थानिक कुटुंबे',
-          cta: 'दूध खरेदीसाठी WhatsApp करा',
+          audienceItems: [
+            'घरगुती कुटुंबे',
+            'स्थानिक ग्राहक',
+            'रोज दूध खरेदी करणारे ग्राहक'
+          ],
+          cta: 'घरासाठी दूध मागवा',
           whatsappMessage:
             'नमस्कार, मला मामा भांजे कडून घरगुती वापरासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
         },
         {
           id: 'wholesale',
           tag: 'दुकाने व व्यावसायिक ग्राहकांसाठी',
-          title: 'घाऊक म्हशीच्या दुधाचा पुरवठा',
+          title: 'व्यवसायांसाठी म्हशीच्या दुधाचा पुरवठा',
           description:
-            'हॉटेल्स, रेस्टॉरंट्स, चहाची दुकाने, कॅफे, बेकरी, मिठाईची दुकाने, किराणा दुकाने आणि इतर व्यावसायिक ग्राहकांसाठी नियमित म्हशीच्या दुधाची विक्री.',
+            'हॉटेल्स, रेस्टॉरंट्स, चहाची दुकाने, कॅफे, बेकरी आणि मिठाईच्या दुकानांसाठी म्हशीच्या दुधाचा पुरवठा.',
           audienceLabel: 'उपयुक्त कोणासाठी:',
-          audience:
-            'हॉटेल्स, लॉजेस, रेस्टॉरंट्स, चहाची दुकाने, कॅफे, बेकरी, मिठाईची दुकाने, किराणा दुकाने आणि स्थानिक किरकोळ विक्रेते',
-          cta: 'दूध खरेदीसाठी WhatsApp करा',
+          audienceItems: [
+            'हॉटेल्स आणि रेस्टॉरंट्स',
+            'चहा आणि कॉफी सेंटर',
+            'बेकरी आणि मिठाईची दुकाने',
+            'किराणा दुकाने आणि स्थानिक विक्रेते'
+          ],
+          cta: 'व्यवसायासाठी दूध मागवा',
           whatsappMessage:
             'नमस्कार, मला मामा भांजे कडून माझ्या दुकानासाठी / व्यवसायासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
         }
       ]
     },
     farm: {
-      eyebrow: 'मामा भांजे गोठा आणि कार्यपद्धती',
-      heading: 'आमच्या गोठ्याची एक झलक',
-      supportingText: 'मामा भांजे गोठ्यातील दैनंदिन कामकाज आणि दुग्धव्यवसायाची माहिती जाणून घ्या.',
-      slots: [
-        {
-          id: 'buffalo-care',
-          tag: 'छायाचित्र ०१',
-          title: 'म्हशींचे छायाचित्र',
-          caption: 'गोठ्यातील म्हशींची निगा, आरोग्य आणि शांत वातावरण.'
-        },
-        {
-          id: 'buffalo-closeup',
-          tag: 'छायाचित्र ०२',
-          title: 'म्हशींचे क्लोज-अप दृश्य',
-          caption: 'पारंपरिक पशुपालनातील आपुलकी आणि काळजीचे दर्शन.'
-        },
-        {
-          id: 'farm-premises',
-          tag: 'छायाचित्र ०३',
-          title: 'गोठ्याचे स्वच्छ परिसर',
-          caption: 'हवेशीर आणि स्वच्छ गोठा व्यवस्थापनाची झलक.'
-        },
-        {
-          id: 'milk-collection',
-          tag: 'छायाचित्र ०४',
-          title: 'दूध संकलन प्रक्रिया',
-          caption: 'सकाळ व संध्याकाळच्या दूध संकलनाची स्वच्छ कार्यपद्धती.'
-        },
-        {
-          id: 'daily-operations',
-          tag: 'छायाचित्र ०५',
-          title: 'दैनंदिन गोठा कामकाज',
-          caption: 'चारा व्यवस्थापन आणि दररोजच्या नियमित कामकाजाचे क्षण.'
-        }
-      ]
-    },
-    gallery: {
-      eyebrow: 'छायाचित्र संग्रह',
-      heading: 'आमच्या गोठ्यातील काही क्षण',
-      subheading:
-        'आमच्या गोठ्याची मुख्य झलक आणि दैनंदिन कामकाजाची वास्तविक छायाचित्रे पाहण्यासाठी फोटोवर क्लिक करा.',
-      featuredBadge: 'मुख्य गोठा छायाचित्र',
+      eyebrow: 'आमच्या गोठ्याची एक झलक',
+      heading: 'मामा भांजे गोठा आणि कार्यपद्धती',
+      supportingText:
+        'मामा भांजे गोठ्यातील म्हशींचे संगोपन, दैनंदिन कामकाज आणि दुग्धव्यवसायाची वास्तविक छायाचित्रे पाहा.',
       lightboxHint: 'मोठ्या स्वरूपात पाहण्यासाठी क्लिक करा',
       closeLabel: 'बंद करा',
       prevLabel: 'मागील छायाचित्र',
       nextLabel: 'पुढील छायाचित्र',
-      placeholderNotice:
-        'येथे गोठ्याचे मूळ छायाचित्र जोडले जाईल. कोणतेही बनावट किंवा स्टॉक फोटो वापरलेले नाहीत.',
       items: [
         {
-          id: 'main-gotha',
-          title: 'मुख्य गोठ्याचा फोटो',
-          category: 'संपूर्ण गोठा परिसर',
-          description: 'मामा भांजे डेअरीच्या संपूर्ण गोठ्याचे मुख्य व विस्तीर्ण दृश्य.'
+          id: 'photo-01-buffaloes',
+          tag: 'छायाचित्र ०१',
+          title: 'गोठ्यातील म्हशींचे छायाचित्र',
+          alt: 'मामा भांजे गोठ्यातील म्हशींचे एकत्रित छायाचित्र',
+          description:
+            'मामा भांजेच्या गोठ्यातील म्हशींचे एकत्रित दृश्य आणि गोठ्यातील वातावरणाची झलक.'
         },
         {
-          id: 'buffalo-closeup',
-          title: 'म्हशीचा जवळून फोटो',
-          category: 'म्हशींचे संगोपन',
-          description: 'गोठ्यातील म्हशीचे जवळून घेतलेले स्पष्ट व नैसर्गिक छायाचित्र.'
+          id: 'photo-02-closeup',
+          tag: 'छायाचित्र ०२',
+          title: 'म्हशीचे क्लोज-अप छायाचित्र',
+          alt: 'मामा भांजे डेअरीतील म्हशीचे क्लोज-अप छायाचित्र',
+          description:
+            'म्हशीचे जवळून टिपलेले सुंदर दृश्य आणि पारंपरिक पशुपालनातील निगा व काळजीचे दर्शन.'
         },
         {
-          id: 'morning-gotha',
-          title: 'सकाळच्या गोठ्याचा फोटो',
-          category: 'सकाळचे वातावरण',
-          description: 'सकाळच्या वेळेतील गोठ्यातील ताजेतवाने व स्वच्छ वातावरण.'
+          id: 'photo-03-main-gotha',
+          tag: 'छायाचित्र ०३',
+          title: 'गोठ्याचा स्वच्छ व विस्तीर्ण परिसर',
+          alt: 'मामा भांजे डेअरीच्या गोठ्यातील स्वच्छ, नीटनेटका आणि हवेशीर परिसर',
+          description:
+            'मामा भांजे डेअरीच्या गोठ्यातील स्वच्छ, नीटनेटका आणि हवेशीर परिसर तसेच गोठा व्यवस्थापनाची झलक.'
         },
         {
-          id: 'night-gotha',
-          title: 'रात्रीच्या गोठ्याचा फोटो',
-          category: 'रात्रीची व्यवस्था',
-          alt: 'मामा भांजे डेअरी — रात्रीच्या गोठ्याचा फोटो, रात्रीच्या वेळी गोठ्यातील शांत व सुरक्षित व्यवस्था',
-          description: 'रात्रीच्या वेळी गोठ्यातील शांत व सुरक्षित व्यवस्था.'
+          id: 'photo-04-clean-gotha',
+          tag: 'छायाचित्र ०४',
+          title: 'स्वच्छ गोठा व्यवस्थापन',
+          alt: 'मामा भांजे गोठ्यातील स्वच्छ, नीटनेटका आणि हवेशीर परिसराचे छायाचित्र',
+          description: 'मामा भांजे गोठ्यातील स्वच्छ, नीटनेटका आणि हवेशीर परिसराची झलक.'
         },
         {
-          id: 'daily-work',
-          title: 'गोठ्यातील दैनंदिन कामकाज',
-          category: 'नियमित कामकाज',
-          description: 'दररोजच्या गोठा व्यवस्थापनातील आणि दूध कामातील प्रत्यक्ष क्षण.'
+          id: 'photo-05-morning-gotha',
+          tag: 'छायाचित्र ०५',
+          title: 'सकाळच्या गोठ्याचे वातावरण',
+          alt: 'सकाळच्या वेळेतील मामा भांजे गोठ्याचे छायाचित्र',
+          description: 'सकाळच्या वेळेतील मामा भांजे गोठ्यातील ताजेतवाने आणि नैसर्गिक वातावरणाची झलक.'
         },
         {
-          id: 'pendh-melnyacha-photo',
-          title: 'पेंढा मळण्याचा फोटो',
-          category: 'चारा तयारी',
+          id: 'photo-06-night-gotha',
+          tag: 'छायाचित्र ०६',
+          title: 'रात्रीची व्यवस्था',
+          alt: 'मामा भांजे डेअरी — रात्रीच्या गोठ्याचे छायाचित्र, शांत व सुरक्षित व्यवस्था',
+          description: 'रात्रीच्या वेळी गोठ्यातील शांत व सुरक्षित व्यवस्थेची झलक.'
+        },
+        {
+          id: 'photo-07-milk-collection',
+          tag: 'छायाचित्र ०७',
+          title: 'दूध संकलन प्रक्रिया',
+          alt: 'मामा भांजे गोठ्यातील दूध संकलन प्रक्रियेचे छायाचित्र',
+          description: 'सकाळ व संध्याकाळच्या दूध संकलनाच्या प्रत्यक्ष प्रक्रियेची झलक.'
+        },
+        {
+          id: 'photo-08-pendh-work',
+          tag: 'छायाचित्र ०८',
+          title: 'पेंढा मळण्याचे काम',
+          alt: 'मामा भांजे गोठ्यातील पेंढा मळण्याच्या कामाचे छायाचित्र',
           description: 'म्हशींसाठी सुका चारा (पेंढा) मळण्याच्या कामाचे छायाचित्र.'
         }
       ]
@@ -243,37 +232,25 @@ export const translations = {
         },
         {
           id: 'video-milking',
-          tag: 'व्हिडिओ ०२',
+          tag: 'व्हिडिओ ०१',
           title: 'दूध काढतानाचा व्हिडिओ',
           description: 'स्वच्छ वातावरणात म्हशीचे ताजे दूध काढण्याची प्रत्यक्ष प्रक्रिया.'
         },
         {
-          id: 'video-buffalo',
-          tag: 'व्हिडिओ ०३',
-          title: 'म्हशींचा व्हिडिओ',
-          description: 'गोठ्यातील म्हशींची निगा, आरोग्य आणि शांत परिसराचे दृश्य.'
-        },
-        {
           id: 'video-fodder-feeding',
-          tag: 'व्हिडिओ ०४',
+          tag: 'व्हिडिओ ०२',
           title: 'चारा टाकतानाचा व्हिडिओ',
           description: 'म्हशींना दररोज चारा व खुराक देण्याच्या कामाचे दृश्य.'
         },
         {
           id: 'video-pendh-melnyacha',
-          tag: 'व्हिडिओ ०५',
+          tag: 'व्हिडिओ ०३',
           title: 'पेंढा मळण्याचा व्हिडिओ',
           description: 'म्हशींसाठी पेंढा व चारा तयार करण्याच्या प्रक्रियेचा व्हिडिओ.'
         },
         {
-          id: 'video-gotha-cleaning',
-          tag: 'व्हिडिओ ०६',
-          title: 'गोठ्याच्या स्वच्छतेचा व्हिडिओ',
-          description: 'गोठ्याची नियमित स्वच्छता आणि देखभाल कामाची झलक.'
-        },
-        {
           id: 'video-daily-activities',
-          tag: 'व्हिडिओ ०७',
+          tag: 'व्हिडिओ ०४',
           title: 'गोठ्यातील दैनंदिन कामकाज',
           description: 'सकाळपासून संध्याकाळपर्यंतच्या दैनंदिन गोठा कामकाजाचा व्हिडिओ.'
         }
@@ -302,9 +279,11 @@ export const translations = {
       whatsappMessage:
         'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
       mediaPlaceholder: {
-        badge: 'व्यावसायिक दूध पुरवठा छायाचित्र जागा',
-        title: 'घाऊक दूध संकलन व पुरवठा तयारी',
-        subtitle: 'व्यावसायिक ग्राहकांसाठीच्या दूध संकलन भांड्यांचे व कामकाजाचे छायाचित्र येथे दिसेल.'
+        badge: 'व्यावसायिक दूध पुरवठा',
+        title: 'दूध संकलन व पुरवठ्याची तयारी',
+        alt: 'मामा भांजे डेअरीतील दूध संकलन कॅन आणि दैनंदिन दूध पुरवठ्याची तयारी',
+        subtitle:
+          'म्हशीचे दूध संकलित करण्यासाठी वापरल्या जाणाऱ्या दूध कॅन आणि दैनंदिन दूध पुरवठ्याच्या तयारीची झलक.'
       }
     },
     whyUs: {
@@ -401,9 +380,8 @@ export const translations = {
       links: [
         { id: 'home', label: 'Home' },
         { id: 'about', label: 'About Us' },
-        { id: 'farm', label: 'Our Farm' },
+        { id: 'farm', label: 'Photo Gallery' },
         { id: 'products', label: 'Products' },
-        { id: 'gallery', label: 'Photo Gallery' },
         { id: 'videos', label: 'Videos' },
         { id: 'wholesale', label: 'Wholesale Supply' },
         { id: 'contact', label: 'Contact' }
@@ -499,118 +477,107 @@ export const translations = {
       items: [
         {
           id: 'retail',
-          tag: 'For Households & Families',
+          tag: 'For Household Customers',
           title: 'Fresh Buffalo Milk',
           description:
-            'Fresh, wholesome buffalo milk suited for everyday household consumption—ideal for traditional Maharashtrian tea, homemade curd, and family meals.',
-          audienceLabel: 'Ideal for:',
-          audience: 'Individual households and local families',
-          cta: 'Order Milk on WhatsApp',
+            'Fresh buffalo milk for daily home use. Ideal for tea, coffee, and everyday family meals.',
+          audienceLabel: 'Suitable For:',
+          audienceItems: [
+            'Household families',
+            'Local customers',
+            'Daily milk buyers'
+          ],
+          cta: 'Order Milk for Home',
           whatsappMessage:
             'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE for my household. Please share more details.'
         },
         {
           id: 'wholesale',
-          tag: 'For Shops & Commercial Buyers',
-          title: 'Wholesale Buffalo Milk Supply',
+          tag: 'For Shops & Commercial Customers',
+          title: 'Buffalo Milk Supply for Businesses',
           description:
-            'Regular buffalo milk supply for hotels, restaurants, tea shops, cafes, bakeries, sweet shops, grocery stores, local retailers, and other businesses.',
-          audienceLabel: 'Ideal for:',
-          audience:
-            'Hotels, lodges, restaurants, tea shops, cafes, bakeries, sweet shops, grocery stores, and local retailers',
-          cta: 'Order Milk on WhatsApp',
+            'Buffalo milk supply for hotels, restaurants, tea shops, cafes, bakeries, and sweet shops.',
+          audienceLabel: 'Suitable For:',
+          audienceItems: [
+            'Hotels and restaurants',
+            'Tea and coffee centers',
+            'Bakeries and sweet shops',
+            'Grocery stores and local retailers'
+          ],
+          cta: 'Order Milk for Business',
           whatsappMessage:
             'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE for my shop or business. Please share more details.'
         }
       ]
     },
     farm: {
-      eyebrow: 'Inside MAMA BHANJE Dairy Farm',
-      heading: 'A Glimpse of Our Dairy Farm',
+      eyebrow: 'A Glimpse of Our Dairy Farm',
+      heading: 'MAMA BHANJE Farm & Operations',
       supportingText:
-        'Explore daily farm life, buffalo care practices, and the milk collection workflow at MAMA BHANJE.',
-      slots: [
-        {
-          id: 'buffalo-care',
-          tag: 'Photo Slot 01',
-          title: 'Dairy Buffaloes',
-          caption: 'Healthy buffaloes cared for in a calm, traditional farm setting.'
-        },
-        {
-          id: 'buffalo-closeup',
-          tag: 'Photo Slot 02',
-          title: 'Buffalo Close-Up',
-          caption: 'Personal care and attentive livestock stewardship every day.'
-        },
-        {
-          id: 'farm-premises',
-          tag: 'Photo Slot 03',
-          title: 'Dairy Farm Environment',
-          caption: 'Clean, well-ventilated shelter and organized farm surroundings.'
-        },
-        {
-          id: 'milk-collection',
-          tag: 'Photo Slot 04',
-          title: 'Milk Collection',
-          caption: 'Hygienic milk collection handled with clean vessels and care.'
-        },
-        {
-          id: 'daily-operations',
-          tag: 'Photo Slot 05',
-          title: 'Daily Operations',
-          caption: 'Routine fodder feeding, water care, and daily dairy preparation.'
-        }
-      ]
-    },
-    gallery: {
-      eyebrow: 'Photo Gallery',
-      heading: 'Moments From Our Farm',
-      subheading:
-        'Click any photo slot to preview it in full lightbox view. Genuine dairy farm photographs will replace each slot.',
-      featuredBadge: 'Featured Farm View',
+        'Explore authentic photographs of buffalo care, daily farm routines, and dairy operations at MAMA BHANJE.',
       lightboxHint: 'Click to open full preview',
       closeLabel: 'Close preview',
       prevLabel: 'Previous photo',
       nextLabel: 'Next photo',
-      placeholderNotice:
-        'Reserved for genuine farm photography. No stock or AI-generated images are used.',
       items: [
         {
-          id: 'main-gotha',
-          title: 'Main Gotha Photo',
-          category: 'Complete Dairy Farm',
-          description: 'Prominent wide view showcasing the entire MAMA BHANJE dairy farm.'
+          id: 'photo-01-buffaloes',
+          tag: 'Photo 01',
+          title: 'Dairy Buffaloes at the Farm',
+          alt: 'All buffaloes together at MAMA BHANJE dairy farm',
+          description:
+            'A collective view of the buffaloes at MAMA BHANJE dairy farm and the farm environment.'
         },
         {
-          id: 'buffalo-closeup',
+          id: 'photo-02-closeup',
+          tag: 'Photo 02',
           title: 'Buffalo Close-up Photo',
-          category: 'Dairy Livestock',
-          description: 'Clear close-up photograph highlighting the natural appearance of our buffalo.'
+          alt: 'Close-up photo of a buffalo at MAMA BHANJE dairy farm',
+          description:
+            'A close-up view highlighting the healthy appearance and traditional care of our buffalo.'
         },
         {
-          id: 'morning-gotha',
-          title: 'Morning Gotha Photo',
-          category: 'Morning Routine',
-          description: 'Fresh, peaceful early morning atmosphere across the dairy farm.'
+          id: 'photo-03-main-gotha',
+          tag: 'Photo 03',
+          title: 'Clean & Spacious Farm Premises',
+          alt: 'Clean, tidy, and spacious farm premises at MAMA BHANJE Dairy',
+          description:
+            'A glimpse of the clean, tidy, and well-ventilated premises and shed management at MAMA BHANJE Dairy.'
         },
         {
-          id: 'night-gotha',
-          title: 'Night Gotha Photo',
-          category: 'Night Care',
+          id: 'photo-04-clean-gotha',
+          tag: 'Photo 04',
+          title: 'Clean Farm Management',
+          alt: 'Clean, tidy, and well-ventilated premises at MAMA BHANJE dairy farm',
+          description: 'A glimpse of the clean, tidy, and well-ventilated premises at MAMA BHANJE dairy farm.'
+        },
+        {
+          id: 'photo-05-morning-gotha',
+          tag: 'Photo 05',
+          title: 'Morning Farm Atmosphere',
+          alt: 'Morning atmosphere at MAMA BHANJE dairy farm',
+          description: 'A refreshing glimpse of the natural morning atmosphere at MAMA BHANJE dairy farm.'
+        },
+        {
+          id: 'photo-06-night-gotha',
+          tag: 'Photo 06',
+          title: 'Night Care & Safety',
           alt: 'MAMA BHANJE Dairy — Night Gotha Photo showing calm and safe night environment',
-          description: 'Calm and well-lit evening and night environment at the dairy shed.'
+          description: 'Calm and safe night environment at the dairy shed.'
         },
         {
-          id: 'daily-work',
-          title: 'Daily Work Photo',
-          category: 'Farm Operations',
-          description: 'Regular everyday dairy farm work and livestock handling.'
+          id: 'photo-07-milk-collection',
+          tag: 'Photo 07',
+          title: 'Milk Collection Process',
+          alt: 'Milk collection routine at MAMA BHANJE dairy farm',
+          description: 'Morning and evening buffalo milk collection routine.'
         },
         {
-          id: 'pendh-melnyacha-photo',
-          title: 'Pendh Melnyacha Photo',
-          category: 'Fodder Preparation',
-          description: 'Dry fodder preparation and threshing activity for the dairy herd.'
+          id: 'photo-08-pendh-work',
+          tag: 'Photo 08',
+          title: 'Dry Fodder Preparation',
+          alt: 'Dry fodder threshing and preparation at MAMA BHANJE dairy farm',
+          description: 'Dry fodder preparation work for our buffaloes.'
         }
       ]
     },
@@ -618,7 +585,7 @@ export const translations = {
       eyebrow: 'Video Gallery',
       heading: 'Watch Our Dairy Up Close',
       subheading:
-        'Dedicated video slots featuring our 360° dairy tour, milking process, feeding, cleaning, and daily farm activities (MP4 supported).',
+        'Dedicated video slots featuring our 360° dairy tour, milking process, feeding, and daily farm activities (MP4 supported).',
       featuredBadge: 'Featured 360° Tour',
       playLabel: 'Watch Video',
       placeholderNote: 'Connect your MP4 video file in businessConfig.js to play directly here.',
@@ -639,37 +606,25 @@ export const translations = {
         },
         {
           id: 'video-milking',
-          tag: 'Video 02',
+          tag: 'Video 01',
           title: 'Milk Milking Video',
           description: 'Authentic buffalo milking process carried out cleanly on the farm.'
         },
         {
-          id: 'video-buffalo',
-          tag: 'Video 03',
-          title: 'Buffalo Video',
-          description: 'Our buffaloes in their calm, traditional dairy farm environment.'
-        },
-        {
           id: 'video-fodder-feeding',
-          tag: 'Video 04',
+          tag: 'Video 02',
           title: 'Fodder Feeding Video',
           description: 'Daily routine of serving nutritious fodder to the buffaloes.'
         },
         {
           id: 'video-pendh-melnyacha',
-          tag: 'Video 05',
+          tag: 'Video 03',
           title: 'Pendh Melnyacha Video',
           description: 'Traditional preparation and handling of dry fodder for the farm.'
         },
         {
-          id: 'video-gotha-cleaning',
-          tag: 'Video 06',
-          title: 'Gotha Cleaning Video',
-          description: 'Regular cleaning, washing, and maintenance of the dairy shed.'
-        },
-        {
           id: 'video-daily-activities',
-          tag: 'Video 07',
+          tag: 'Video 04',
           title: 'Daily Farm Activities Video',
           description: 'Everyday dairy farm operations from morning care to evening routine.'
         }
@@ -698,9 +653,11 @@ export const translations = {
       whatsappMessage:
         'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE. Please share more details.',
       mediaPlaceholder: {
-        badge: 'Wholesale Milk Supply Media Slot',
-        title: 'Commercial Dairy Supply & Containers',
-        subtitle: 'Genuine photograph of buffalo milk cans and supply readiness goes here.'
+        badge: 'Commercial Milk Supply',
+        title: 'Milk Collection & Supply Preparation',
+        alt: 'Buffalo milk collection cans and daily supply readiness at MAMA BHANJE Dairy',
+        subtitle:
+          'A glimpse of the milk cans used for buffalo milk collection and daily milk supply preparation.'
       }
     },
     whyUs: {

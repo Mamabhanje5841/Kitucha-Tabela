@@ -1,9 +1,17 @@
+import heroGothaImg from '../assets/images/hero-gotha.jpg';
 import ownerPortraitImg from '../assets/images/nagesh-andhale.jpg';
 import aboutMilkCansImg from '../assets/images/nagesh-milk-cans.jpg';
 import officialLogoImg from '../assets/images/mama-bhanje-logo-web.jpg';
 import nightGothaImg from '../assets/images/night-gotha.jpg';
+import morningGothaImg from '../assets/images/morning-gotha.jpg';
+import cleanGothaImg from '../assets/images/clean-gotha.jpg';
+import wholesaleMilkCansImg from '../assets/images/wholesale-milk-cans.jpg';
+import buffaloesHerdImg from '../assets/images/buffaloes-herd.jpg';
+import buffaloCloseupImg from '../assets/images/buffalo-closeup.jpg';
 import gothaCinematicPosterImg from '../assets/images/gotha-cinematic-poster.jpg';
 import gothaCinematicVideo from '../assets/videos/gotha-cinematic.mp4';
+import gotha360PosterImg from '../assets/images/gotha-360-poster.jpg';
+import gotha360Video from '../assets/videos/gotha-360-tour.mp4';
 
 /**
  * CENTRALIZED BUSINESS & MEDIA CONFIGURATION
@@ -101,7 +109,7 @@ export const businessConfig = {
     },
     hero: {
       type: 'image', // supports 'image' or 'video'
-      src: null,
+      src: heroGothaImg,
       poster: null
     },
     ownerPortrait: {
@@ -111,25 +119,26 @@ export const businessConfig = {
       src: aboutMilkCansImg
     },
     wholesaleFeature: {
-      src: null
+      src: wholesaleMilkCansImg
     },
-    farmEnvironment: [
-      { id: 'buffalo-care', src: null },
-      { id: 'buffalo-closeup', src: null },
-      { id: 'farm-premises', src: null },
-      { id: 'milk-collection', src: null },
-      { id: 'daily-operations', src: null }
-    ],
-    gallery: [
-      { id: 'main-gotha', src: null, aspect: 'aspect-[16/9]' },
-      { id: 'buffalo-closeup', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'morning-gotha', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'night-gotha', src: nightGothaImg, aspect: 'aspect-[4/3]', fit: 'contain' },
-      { id: 'daily-work', src: null, aspect: 'aspect-[4/3]' },
-      { id: 'pendh-melnyacha-photo', src: null, aspect: 'aspect-[4/3]' }
+    farmPhotos: [
+      { id: 'photo-01-buffaloes', src: buffaloesHerdImg },
+      { id: 'photo-02-closeup', src: buffaloCloseupImg },
+      { id: 'photo-03-main-gotha', src: null },
+      { id: 'photo-04-clean-gotha', src: cleanGothaImg },
+      { id: 'photo-05-morning-gotha', src: morningGothaImg },
+      { id: 'photo-06-night-gotha', src: nightGothaImg },
+      { id: 'photo-07-milk-collection', src: null },
+      { id: 'photo-08-pendh-work', src: null }
     ],
     videos: [
-      { id: 'video-360-gotha', src: null, poster: null },
+      {
+        id: 'video-360-gotha',
+        src: gotha360Video,
+        poster: gotha360PosterImg,
+        duration: '0:21',
+        badge360: '360°'
+      },
       {
         id: 'video-cinematic-gotha',
         src: gothaCinematicVideo,
@@ -137,10 +146,8 @@ export const businessConfig = {
         duration: '0:35'
       },
       { id: 'video-milking', src: null, poster: null },
-      { id: 'video-buffalo', src: null, poster: null },
       { id: 'video-fodder-feeding', src: null, poster: null },
       { id: 'video-pendh-melnyacha', src: null, poster: null },
-      { id: 'video-gotha-cleaning', src: null, poster: null },
       { id: 'video-daily-activities', src: null, poster: null }
     ]
   }
