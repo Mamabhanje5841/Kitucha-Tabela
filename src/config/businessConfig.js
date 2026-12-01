@@ -1,4 +1,5 @@
 import kittuImg from '../assets/images/kittu.jpg';
+import kittuPreloaderImg from '../assets/images/kittu-preloader.jpg';
 import ownerPortraitImg from '../assets/images/nagesh-andhale.jpg';
 import aboutMilkCansImg from '../assets/images/nagesh-milk-cans.jpg';
 import officialLogoImg from '../assets/images/mama-bhanje-official-logo.jpg';
@@ -114,6 +115,9 @@ export const businessConfig = {
     logo: {
       src: officialLogoImg,
       alt: 'Mama Bhanje Dairy Official Logo'
+    },
+    preloader: {
+      src: kittuPreloaderImg
     },
     hero: {
       type: 'image', // supports 'image' or 'video'

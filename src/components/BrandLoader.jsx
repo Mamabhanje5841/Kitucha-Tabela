@@ -13,7 +13,7 @@ const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 export function BrandLoader() {
   const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
-  const kittuSrc = businessConfig.media.hero.src;
+  const kittuSrc = businessConfig.media.preloader?.src || businessConfig.media.hero.src;
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
