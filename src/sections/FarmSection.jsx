@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { businessConfig } from '../config/businessConfig';
@@ -6,36 +6,24 @@ import { useLanguage } from '../hooks/useLanguage';
 import { SectionHeader } from '../components/SectionHeader';
 import { StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
 
-const DEVANAGARI_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
-
-function formatPhotoTag(num, language) {
-  const padded = String(num).padStart(2, '0');
-  if (language === 'mr') {
-    const devanagari = padded.replace(/\d/g, (d) => DEVANAGARI_DIGITS[Number(d)]);
-    return `छायाचित्र ${devanagari}`;
-  }
-  return `Photo ${padded}`;
-}
-
 export function FarmSection() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(null);
   const prefersReducedMotion = useReducedMotion();
 
-  // Only show photo cards that have an actual original photograph available,
-  // numbered sequentially from 01 without gaps.
-  const visiblePhotos = t.farm.items
-    .map((item) => {
-      const mediaEntry = businessConfig.media.farmPhotos.find(
-        (entry) => entry.id === item.id
-      );
-      return { ...item, src: mediaEntry?.src || null };
-    })
-    .filter((item) => Boolean(item.src))
-    .map((item, idx) => ({
-      ...item,
-      tag: formatPhotoTag(idx + 1, language)
-    }));
+  // Only show photo cards that have an actual original photograph available.
+  const visiblePhotos = useMemo(
+    () =>
+      t.farm.items
+        .map((item) => {
+          const mediaEntry = businessConfig.media.farmPhotos.find(
+            (entry) => entry.id === item.id
+          );
+          return { ...item, src: mediaEntry?.src || null };
+        })
+        .filter((item) => Boolean(item.src)),
+    [t.farm.items]
+  );
 
   const activeItem = activeIndex !== null ? visiblePhotos[activeIndex] : null;
 
@@ -86,21 +74,13 @@ export function FarmSection() {
                 onClick={() => setActiveIndex(idx)}
                 className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-earth/20 bg-offwhite p-3 text-left shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card hover:border-gold/70"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-earth/20 bg-forest-dark">
-                  {/* Subtle ambient backdrop keeps full subject uncropped inside uniform 4:3 cards */}
-                  <img
-                    src={item.src}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover opacity-35 blur-md scale-110"
-                  />
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-earth/20 bg-gradient-to-br from-forest via-forest-dark to-earth-dark/70">
                   <img
                     src={item.src}
                     alt={item.alt || item.title}
                     loading="lazy"
                     decoding="async"
-                    className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="relative z-10 h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <span
                     className="pointer-events-none absolute inset-0 z-10 bg-forest-dark/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -111,21 +91,12 @@ export function FarmSection() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between px-2 pt-3 pb-1">
-                  <div>
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-earth mb-1">
-                      {item.tag}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-forest transition-colors duration-200 group-hover:text-earth">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-forest/75 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <p className="mt-3 text-xs font-medium text-earth/90">
-                    {t.farm.lightboxHint}
+                <div className="flex flex-1 flex-col justify-start px-2 pt-3 pb-1">
+                  <h3 className="text-base sm:text-lg font-bold text-forest transition-colors duration-200 group-hover:text-earth">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-forest/75 leading-relaxed">
+                    {item.description}
                   </p>
                 </div>
               </motion.button>
@@ -153,18 +124,13 @@ export function FarmSection() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0, y: 8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-gold/40 bg-offwhite p-4 sm:p-6 shadow-2xl"
+              className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-gold/40 bg-offwhite p-4 sm:p-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-4 flex items-center justify-between gap-3">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-earth">
-                    {activeItem.tag}
-                  </span>
-                  <h3 className="font-heading text-xl font-bold text-forest">
-                    {activeItem.title}
-                  </h3>
-                </div>
+                <h3 className="font-heading text-xl font-bold text-forest">
+                  {activeItem.title}
+                </h3>
                 <motion.button
                   whileHover={prefersReducedMotion ? undefined : { rotate: 90 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}

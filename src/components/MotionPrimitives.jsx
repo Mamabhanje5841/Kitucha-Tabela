@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
-export function RevealSection({ children, className = '', delay = 0, y = 18 }) {
+export function RevealSection({ children, className = '', delay = 0, y = 14 }) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
@@ -13,8 +13,8 @@ export function RevealSection({ children, className = '', delay = 0, y = 18 }) {
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.42, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
       {children}
@@ -31,10 +31,10 @@ export function ScaleReveal({ children, className = '', delay = 0 }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
+      initial={{ opacity: 0, scale: 0.97 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.6, delay, ease: EASE_OUT_EXPO }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.45, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
       {children}
@@ -42,7 +42,7 @@ export function ScaleReveal({ children, className = '', delay = 0 }) {
   );
 }
 
-export function StaggerContainer({ children, className = '', stagger = 0.075 }) {
+export function StaggerContainer({ children, className = '', stagger = 0.05 }) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
@@ -53,7 +53,7 @@ export function StaggerContainer({ children, className = '', stagger = 0.075 }) 
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: 'some' }}
       variants={{
         hidden: {},
         visible: {
@@ -79,11 +79,11 @@ export function StaggerItem({ children, className = '' }) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 18 },
+        hidden: { opacity: 0, y: 14 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.5, ease: EASE_OUT_EXPO }
+          transition: { duration: 0.4, ease: EASE_OUT_EXPO }
         }
       }}
       className={className}

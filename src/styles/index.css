@@ -5,14 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     background-color: #FFFDF7;
     color: #254B32;
     font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -43,9 +43,14 @@
 }
 
 @layer components {
-  /* Full-width responsive container across 360px mobile to 1920px desktop */
+  /* Full-width responsive container across 320px mobile to 1920px desktop */
   .site-container {
     @apply mx-auto w-full max-w-[1760px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16;
+  }
+
+  /* Ensure sticky navbar does not cover section headings on anchor jumps */
+  section[id] {
+    scroll-margin-top: 5.5rem;
   }
 }
 

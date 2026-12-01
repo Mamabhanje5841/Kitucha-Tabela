@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { translations } from '../data/translations';
 
 const LanguageContext = createContext(null);
@@ -6,9 +6,13 @@ const LanguageContext = createContext(null);
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(() => {
     if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem('dairy_lang');
-      if (saved === 'mr' || saved === 'en') {
-        return saved;
+      try {
+        const saved = window.localStorage.getItem('dairy_lang');
+        if (saved === 'mr' || saved === 'en') {
+          return saved;
+        }
+      } catch {
+        // Ignore storage errors in restricted browsing modes
       }
     }
     return 'mr'; // Marathi is the primary default language
@@ -24,21 +28,24 @@ export function LanguageProvider({ children }) {
     }
   }, [language]);
 
-  const toggleLanguage = (nextLang) => {
+  const toggleLanguage = useCallback((nextLang) => {
     if (nextLang === 'mr' || nextLang === 'en') {
       setLanguage(nextLang);
     } else {
       setLanguage((prev) => (prev === 'mr' ? 'en' : 'mr'));
     }
-  };
+  }, []);
 
-  const t = translations[language];
-
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage: toggleLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
+  const value = useMemo(
+    () => ({
+      language,
+      setLanguage: toggleLanguage,
+      t: translations[language]
+    }),
+    [language, toggleLanguage]
   );
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

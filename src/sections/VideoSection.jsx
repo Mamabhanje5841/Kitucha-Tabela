@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Clapperboard,
-  Clock,
   Droplets,
   Film,
   Orbit,
   Play,
+  Sparkles,
   Sprout,
+  Truck,
   Wheat,
   X
 } from 'lucide-react';
@@ -21,9 +22,11 @@ const videoIcons = {
   'video-360-gotha': Orbit,
   'video-cinematic-gotha': Clapperboard,
   'video-milking': Droplets,
-  'video-fodder-feeding': Sprout,
-  'video-pendh-melnyacha': Wheat,
-  'video-daily-activities': Clock
+  'video-khurak-prep': Sprout,
+  'video-milk-delivery': Truck,
+  'video-dung-cleaning': Sparkles,
+  'video-buffalo-water': Droplets,
+  'video-chara-kutti': Wheat
 };
 
 export function VideoSection() {
@@ -33,9 +36,9 @@ export function VideoSection() {
 
   const items = t.videos.items;
   // First row: 2 featured cards (360° Video + Cinematic Video)
-  const featuredItems = items.slice(0, 2);
-  // Second & third rows: 6 cards (3 per row on desktop)
-  const remainingItems = items.slice(2);
+  const featuredItems = useMemo(() => items.slice(0, 2), [items]);
+  // Second row: 4 regular video cards
+  const remainingItems = useMemo(() => items.slice(2), [items]);
 
   useEffect(() => {
     if (!activeVideo) return undefined;
@@ -50,13 +53,13 @@ export function VideoSection() {
     };
   }, [activeVideo]);
 
-  const openVideo = (item, mediaEntry) => {
+  const openVideo = useCallback((item, mediaEntry) => {
     setActiveVideo({
       ...item,
       src: mediaEntry?.src || null,
       poster: mediaEntry?.poster || null
     });
-  };
+  }, []);
 
   return (
     <section
@@ -81,29 +84,20 @@ export function VideoSection() {
             return (
               <StaggerItem key={item.id}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-earth/25 bg-offwhite p-4 sm:p-5 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/80 hover:shadow-xl">
-                  <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-forest-dark text-offwhite">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-gradient-to-br from-forest via-forest-dark to-earth-dark/70 text-offwhite">
                     {mediaEntry?.poster ? (
-                      <>
-                        <img
-                          src={mediaEntry.poster}
-                          alt=""
-                          aria-hidden="true"
-                          loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover opacity-35 blur-md scale-110"
-                        />
-                        <img
-                          src={mediaEntry.poster}
-                          alt={item.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                      </>
+                      <img
+                        src={mediaEntry.poster}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="relative z-10 h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
                     ) : mediaEntry?.src ? (
                       <video
                         src={mediaEntry.src}
-                        preload="metadata"
-                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        preload="none"
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                         aria-label={item.title}
                       />
                     ) : (
@@ -151,43 +145,30 @@ export function VideoSection() {
                     </button>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between pt-5 px-1">
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-cream/60 px-3.5 py-1 text-xs font-semibold text-earth-dark">
-                        <SlotIcon className="h-3.5 w-3.5 text-earth" aria-hidden="true" />
-                        {item.tag}
-                      </span>
+                        <div className="flex flex-1 flex-col justify-start pt-5 px-1">
+                          {item.tag && (
+                            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-gold/60 bg-cream/60 px-3.5 py-1 text-xs font-semibold text-earth-dark">
+                              <SlotIcon className="h-3.5 w-3.5 text-earth" aria-hidden="true" />
+                              {item.tag}
+                            </span>
+                          )}
 
-                      <h3 className="mt-3.5 font-heading text-xl sm:text-2xl font-bold text-forest group-hover:text-earth transition-colors duration-200">
-                        {item.title}
-                      </h3>
+                          <h3 className="mt-3 font-heading text-xl sm:text-2xl font-bold text-forest group-hover:text-earth transition-colors duration-200">
+                            {item.title}
+                          </h3>
 
-                      <p className="mt-2 text-sm sm:text-base leading-relaxed text-forest/80">
-                        {item.description}
-                      </p>
+                        <p className="mt-2 text-sm sm:text-base leading-relaxed text-forest/80">
+                          {item.description}
+                        </p>
                     </div>
-
-                    <div className="mt-5 pt-4 border-t border-cream-dark/70">
-                      <motion.button
-                        whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                        whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-                        type="button"
-                        onClick={() => openVideo(item, mediaEntry)}
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-2.5 text-sm font-semibold text-offwhite shadow-soft transition-colors duration-200 hover:bg-forest-dark"
-                      >
-                        <Play className="h-4 w-4 text-gold-light fill-current" aria-hidden="true" />
-                        <span>{t.videos.playLabel}</span>
-                      </motion.button>
-                    </div>
-                  </div>
                 </article>
               </StaggerItem>
             );
           })}
         </StaggerContainer>
 
-        {/* Row 2: 4 Regular Video Cards (4 per row on lg+, 2x2 on sm/md, 1 on mobile) */}
-        <StaggerContainer className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+        {/* Regular Video Cards (3 per row on lg+, 2 per row on sm/md, 1 on mobile) */}
+        <StaggerContainer className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {remainingItems.map((item) => {
             const mediaEntry = businessConfig.media.videos.find(
               (entry) => entry.id === item.id
@@ -199,7 +180,7 @@ export function VideoSection() {
                 <VideoPlaceholder
                   src={mediaEntry?.src || null}
                   poster={mediaEntry?.poster || null}
-                  tag={item.tag}
+                  duration={mediaEntry?.duration}
                   title={item.title}
                   description={item.description}
                   playLabel={t.videos.playLabel}
@@ -231,14 +212,16 @@ export function VideoSection() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0, y: 8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-gold/40 bg-offwhite p-4 sm:p-6 shadow-2xl"
+              className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-gold/40 bg-offwhite p-4 sm:p-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-earth">
-                    {activeVideo.tag}
-                  </span>
+                  {activeVideo.tag && (
+                    <span className="text-xs font-semibold uppercase tracking-wider text-earth">
+                      {activeVideo.tag}
+                    </span>
+                  )}
                   <h3 className="font-heading text-xl font-bold text-forest">
                     {activeVideo.title}
                   </h3>

@@ -82,7 +82,7 @@ export function ProductsSection({ onSelectEnquiryType }) {
                       {product.description}
                     </p>
 
-                    {/* Distinct Suitable For Checklist */}
+                    {/* Concise Suitable For Summary */}
                     <div
                       className={`mt-6 rounded-2xl border p-4 sm:p-5 transition-transform duration-300 group-hover:scale-[1.01] ${
                         isCommercial
@@ -98,24 +98,19 @@ export function ProductsSection({ onSelectEnquiryType }) {
                         {product.audienceLabel}
                       </p>
 
-                      <ul className="mt-3 space-y-2.5">
-                        {product.audienceItems.map((item) => (
-                          <li
-                            key={item}
-                            className={`flex items-start gap-2.5 text-sm sm:text-base font-medium ${
-                              isCommercial ? 'text-offwhite/95' : 'text-forest'
-                            }`}
-                          >
-                            <CheckCircle2
-                              className={`mt-0.5 h-4 w-4 shrink-0 ${
-                                isCommercial ? 'text-gold' : 'text-earth'
-                              }`}
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <p
+                        className={`mt-2 flex items-start gap-2.5 text-sm sm:text-base font-medium ${
+                          isCommercial ? 'text-offwhite/95' : 'text-forest'
+                        }`}
+                      >
+                        <CheckCircle2
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            isCommercial ? 'text-gold' : 'text-earth'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{product.audienceSummary}</span>
+                      </p>
                     </div>
                   </div>
 
@@ -131,7 +126,7 @@ export function ProductsSection({ onSelectEnquiryType }) {
                       href={buildWhatsAppUrl(product.whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-200 ${
+                      className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-center text-sm sm:text-base font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${
                         isCommercial
                           ? 'bg-gold text-forest-dark shadow-gold hover:bg-gold-light font-bold'
                           : 'bg-forest text-offwhite shadow-soft hover:bg-forest-dark'
@@ -143,7 +138,7 @@ export function ProductsSection({ onSelectEnquiryType }) {
                         }`}
                         aria-hidden="true"
                       />
-                      <span className="whitespace-nowrap">{product.cta}</span>
+                      <span>{product.cta}</span>
                     </motion.a>
 
                     <motion.button

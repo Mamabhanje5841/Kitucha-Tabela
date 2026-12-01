@@ -1,64 +1,81 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { businessConfig } from '../config/businessConfig';
-import { useLanguage } from '../hooks/useLanguage';
 import { LogoMark } from './MediaPlaceholder';
 
+const INTRO_DURATION_MS = 2200;
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
+
 /**
- * Lightweight, non-blocking branded entrance overlay (~550ms) featuring the
- * official MAMA BHANJE Dairy logo, Marathi & English names, and tagline.
+ * Full-screen intro overlay shown on every fresh visit or page refresh (~2.2s),
+ * highlighting Kittu's original portrait first, followed by the MAMA BHANJE mark.
  */
 export function BrandLoader() {
-  const { language } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(() => !prefersReducedMotion);
+  const [visible, setVisible] = useState(true);
+  const kittuSrc = businessConfig.media.hero.src;
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setVisible(false);
-      return undefined;
-    }
-
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 550);
+    }, INTRO_DURATION_MS);
 
     return () => window.clearTimeout(timer);
-  }, [prefersReducedMotion]);
+  }, []);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           key="brand-loader"
+          role="dialog"
+          aria-modal="true"
+          aria-label="आमची लाडकी किट्टू ❤️ — MAMA BHANJE"
           initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          aria-hidden="true"
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-offwhite/95 backdrop-blur-sm px-4 text-center pointer-events-none"
+          transition={{ duration: prefersReducedMotion ? 0.12 : 0.45, ease: EASE_OUT_EXPO }}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-cream via-offwhite to-cream px-4 py-6 text-center will-change-[opacity]"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 1.03 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col items-center"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+            className="flex max-w-full flex-col items-center"
           >
-            <LogoMark
-              src={businessConfig.media.logo.src}
-              alt={businessConfig.media.logo.alt}
-              size="lg"
-              className="border-gold/60 shadow-card"
-            />
-            <p className="mt-4 font-heading text-xl sm:text-2xl font-extrabold tracking-wide text-forest">
-              {businessConfig.businessNameEnglish}
+            {/* Main Element: Original Kittu Portrait */}
+            {kittuSrc && (
+              <div className="mx-auto w-full max-w-[260px] sm:max-w-[310px] md:max-w-[340px] overflow-hidden rounded-3xl border border-gold/45 bg-offwhite p-2 sm:p-2.5 shadow-card">
+                <img
+                  src={kittuSrc}
+                  alt="आमची लाडकी किट्टू ❤️"
+                  width={768}
+                  height={1024}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="mx-auto block h-auto max-h-[48dvh] sm:max-h-[54dvh] w-full rounded-2xl object-contain"
+                />
+              </div>
+            )}
+
+            {/* Caption */}
+            <p className="mt-4 font-heading text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-forest">
+              आमची लाडकी किट्टू ❤️
             </p>
-            <p className="mt-0.5 text-base sm:text-lg font-bold text-earth">
-              मामा भांजे डेअरी
-            </p>
-            <p className="mt-1.5 text-xs sm:text-sm font-medium text-forest/75">
-              {businessConfig.businessTagline[language]}
-            </p>
+
+            {/* Secondary Brand Identity (Logo + Name Only) */}
+            <div className="mt-4 sm:mt-5 flex flex-col items-center gap-2">
+              <LogoMark
+                src={businessConfig.media.logo.src}
+                alt={businessConfig.media.logo.alt}
+                size="md"
+              />
+              <p className="font-heading text-sm sm:text-base font-extrabold tracking-[0.14em] text-forest/90">
+                {businessConfig.businessNameEnglish}
+              </p>
+            </div>
           </motion.div>
         </motion.div>
       )}

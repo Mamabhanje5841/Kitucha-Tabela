@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  Clock,
   ExternalLink,
   Mail,
   MapPin,
@@ -189,63 +188,45 @@ export function ContactSection({ selectedEnquiryType }) {
                       </dd>
                     </div>
                   </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold-light" aria-hidden="true" />
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-gold-light">
-                        {t.contact.timingsLabel}
-                      </dt>
-                      <dd className="mt-0.5 text-cream/95">
-                        {businessConfig.contact.timings[language]}
-                      </dd>
-                    </div>
-                  </div>
                 </dl>
               </div>
 
               <div className="mt-8 pt-6 border-t border-gold/25 space-y-3">
-                <motion.a
-                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                <a
                   href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm sm:text-base font-bold text-forest-dark shadow-gold transition-colors duration-200 hover:bg-gold-light"
+                  className="group flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm sm:text-base font-bold text-forest-dark shadow-gold transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-light active:scale-[0.98]"
                 >
                   <MessageCircle
                     className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110"
                     aria-hidden="true"
                   />
                   <span>{t.contact.whatsappDirectCta}</span>
-                </motion.a>
+                </a>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <motion.a
-                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                    whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                  <a
                     href={businessConfig.contact.telHref}
-                    className="group flex items-center justify-center gap-2 rounded-full border border-gold/45 bg-forest-dark/60 px-4 py-3 text-sm font-semibold text-offwhite transition-colors duration-200 hover:border-gold hover:bg-forest-dark"
+                    className="group flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-gold/45 bg-forest-dark/60 px-4 py-3 text-sm font-semibold text-offwhite transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-forest-dark active:scale-[0.98]"
                   >
                     <Phone
                       className="h-4 w-4 text-gold-light shrink-0 transition-transform duration-200 group-hover:scale-110"
                       aria-hidden="true"
                     />
                     <span>{t.contact.callNowCta}</span>
-                  </motion.a>
+                  </a>
 
-                  <motion.a
-                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                    whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                  <a
                     href={`mailto:${businessConfig.contact.email}`}
-                    className="group flex items-center justify-center gap-2 rounded-full border border-gold/45 bg-forest-dark/60 px-4 py-3 text-sm font-semibold text-offwhite transition-colors duration-200 hover:border-gold hover:bg-forest-dark"
+                    className="group flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-gold/45 bg-forest-dark/60 px-4 py-3 text-sm font-semibold text-offwhite transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-forest-dark active:scale-[0.98]"
                   >
                     <Mail
                       className="h-4 w-4 text-gold-light shrink-0 transition-transform duration-200 group-hover:scale-110"
                       aria-hidden="true"
                     />
                     <span>{t.contact.sendEmailCta}</span>
-                  </motion.a>
+                  </a>
                 </div>
               </div>
             </div>

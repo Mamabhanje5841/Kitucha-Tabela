@@ -1,7 +1,7 @@
-import heroGothaImg from '../assets/images/hero-gotha.jpg';
+import kittuImg from '../assets/images/kittu.jpg';
 import ownerPortraitImg from '../assets/images/nagesh-andhale.jpg';
 import aboutMilkCansImg from '../assets/images/nagesh-milk-cans.jpg';
-import officialLogoImg from '../assets/images/mama-bhanje-logo-web.jpg';
+import officialLogoImg from '../assets/images/mama-bhanje-official-logo.jpg';
 import nightGothaImg from '../assets/images/night-gotha.jpg';
 import morningGothaImg from '../assets/images/morning-gotha.jpg';
 import cleanGothaImg from '../assets/images/clean-gotha.jpg';
@@ -12,6 +12,18 @@ import gothaCinematicPosterImg from '../assets/images/gotha-cinematic-poster.jpg
 import gothaCinematicVideo from '../assets/videos/gotha-cinematic.mp4';
 import gotha360PosterImg from '../assets/images/gotha-360-poster.jpg';
 import gotha360Video from '../assets/videos/gotha-360-tour.mp4';
+import buffaloMilkingPosterImg from '../assets/images/buffalo-milking-poster.jpg';
+import buffaloMilkingVideo from '../assets/videos/buffalo-milking.mp4';
+import khurakPrepPosterImg from '../assets/images/khurak-preparation-poster.jpg';
+import khurakPrepVideo from '../assets/videos/khurak-preparation.mp4';
+import milkDeliveryPosterImg from '../assets/images/milk-can-delivery-poster.jpg';
+import milkDeliveryVideo from '../assets/videos/milk-can-delivery.mp4';
+import gothaCleaningPosterImg from '../assets/images/gotha-cleaning-poster.jpg';
+import gothaCleaningVideo from '../assets/videos/gotha-cleaning-routine.mp4';
+import buffaloDrinkingPosterImg from '../assets/images/buffalo-drinking-poster.jpg';
+import buffaloDrinkingVideo from '../assets/videos/buffalo-drinking-water.mp4';
+import charaKuttiPosterImg from '../assets/images/chara-kutti-poster.jpg';
+import charaKuttiVideo from '../assets/videos/chara-kutti-making.mp4';
 
 /**
  * CENTRALIZED BUSINESS & MEDIA CONFIGURATION
@@ -28,7 +40,7 @@ export const businessConfig = {
   businessNameMarathi: 'मामा भांजे',
   businessNameEnglish: 'MAMA BHANJE',
   logoTitle: {
-    mr: 'मामा भांजे डेअरी',
+    mr: 'मामा भांजे',
     en: 'MAMA BHANJE'
   },
   businessCategory: {
@@ -52,11 +64,11 @@ export const businessConfig = {
 
   // Complete Business Address
   address: {
-    mr: 'मु. पो. पिंपळगाव टप्पा (आघव वस्ती), ता. पाथर्डी, जि. अहिल्यानगर, महाराष्ट्र - ४१४१०२.',
+    mr: 'मु. पो. पिंपळगाव टप्पा (आघाव वस्ती), ता. पाथर्डी, जि. अहिल्यानगर, महाराष्ट्र - ४१४१०२.',
     en: 'At.Post. Pimpalgoan Tappa (Aghav Vasti), Tal. Pathardi, Dist. Ahilyanagar, Maharashtra - 414102, India.'
   },
   location: {
-    mr: 'मु. पो. पिंपळगाव टप्पा (आघव वस्ती), ता. पाथर्डी, जि. अहिल्यानगर - ४१४१०२',
+    mr: 'मु. पो. पिंपळगाव टप्पा (आघाव वस्ती), ता. पाथर्डी, जि. अहिल्यानगर - ४१४१०२',
     en: 'At.Post. Pimpalgoan Tappa (Aghav Vasti), Tal Pathardi, Dist Ahilyanagar 414102'
   },
   shortLocation: {
@@ -76,11 +88,7 @@ export const businessConfig = {
     whatsapp: '919527837815',
     whatsappNumber: '919527837815',
     displayWhatsapp: '+91 9527837815',
-    email: 'nageshandhale80@gmail.com',
-    timings: {
-      mr: '[सकाळी व संध्याकाळी दुग्ध पुरवठा वेळ येथे नमूद करा]',
-      en: '[Morning & Evening supply hours to be added]'
-    }
+    email: 'nageshandhale80@gmail.com'
   },
 
   // Google Maps Configuration
@@ -109,7 +117,7 @@ export const businessConfig = {
     },
     hero: {
       type: 'image', // supports 'image' or 'video'
-      src: heroGothaImg,
+      src: kittuImg,
       poster: null
     },
     ownerPortrait: {
@@ -145,10 +153,42 @@ export const businessConfig = {
         poster: gothaCinematicPosterImg,
         duration: '0:35'
       },
-      { id: 'video-milking', src: null, poster: null },
-      { id: 'video-fodder-feeding', src: null, poster: null },
-      { id: 'video-pendh-melnyacha', src: null, poster: null },
-      { id: 'video-daily-activities', src: null, poster: null }
+      {
+        id: 'video-chara-kutti',
+        src: charaKuttiVideo,
+        poster: charaKuttiPosterImg,
+        duration: '0:14'
+      },
+      {
+        id: 'video-khurak-prep',
+        src: khurakPrepVideo,
+        poster: khurakPrepPosterImg,
+        duration: '0:50'
+      },
+      {
+        id: 'video-buffalo-water',
+        src: buffaloDrinkingVideo,
+        poster: buffaloDrinkingPosterImg,
+        duration: '0:18'
+      },
+      {
+        id: 'video-milking',
+        src: buffaloMilkingVideo,
+        poster: buffaloMilkingPosterImg,
+        duration: '0:21'
+      },
+      {
+        id: 'video-milk-delivery',
+        src: milkDeliveryVideo,
+        poster: milkDeliveryPosterImg,
+        duration: '0:11'
+      },
+      {
+        id: 'video-dung-cleaning',
+        src: gothaCleaningVideo,
+        poster: gothaCleaningPosterImg,
+        duration: '0:11'
+      }
     ]
   }
 };

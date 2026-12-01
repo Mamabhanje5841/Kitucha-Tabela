@@ -52,14 +52,14 @@ export function SectionHeader({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 'some' }}
       variants={{
         hidden: {},
         visible: {
-          transition: { staggerChildren: 0.08 }
+          transition: { staggerChildren: 0.05 }
         }
       }}
-      className={`flex flex-col ${alignmentClasses} mb-10 sm:mb-12`}
+      className={`flex flex-col ${alignmentClasses} mb-8 sm:mb-12`}
     >
       {eyebrow && (
         <motion.span
@@ -68,16 +68,16 @@ export function SectionHeader({
             visible: {
               opacity: 1,
               y: 0,
-              transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+              transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] }
             }
           }}
-          className={`inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-3 ${
+          className={`inline-flex max-w-full items-center justify-center gap-2 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-3 ${
             dark ? 'text-gold-light' : 'text-earth'
           }`}
         >
-          <span className="h-px w-6 bg-gold inline-block" aria-hidden="true" />
-          {eyebrow}
-          <span className="h-px w-6 bg-gold inline-block" aria-hidden="true" />
+          <span className="h-px w-4 sm:w-6 bg-gold inline-block shrink-0" aria-hidden="true" />
+          <span className="break-words">{eyebrow}</span>
+          <span className="h-px w-4 sm:w-6 bg-gold inline-block shrink-0" aria-hidden="true" />
         </motion.span>
       )}
 

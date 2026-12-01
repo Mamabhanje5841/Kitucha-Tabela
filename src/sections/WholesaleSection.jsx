@@ -33,23 +33,15 @@ export function WholesaleSection({ onSelectEnquiryType }) {
       id="wholesale"
       className="relative w-full overflow-hidden bg-forest py-14 sm:py-18 lg:py-22 xl:py-24 text-offwhite"
     >
-      {/* Subtle GPU-only decorative background accents */}
-      {!prefersReducedMotion && (
-        <>
-          <motion.div
-            aria-hidden="true"
-            animate={{ y: [0, -14, 0], x: [0, 8, 0] }}
-            transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full border border-gold/15"
-          />
-          <motion.div
-            aria-hidden="true"
-            animate={{ y: [0, 12, 0], x: [0, -8, 0] }}
-            transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-            className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full border border-gold/10"
-          />
-        </>
-      )}
+      {/* Subtle static decorative background accents (zero continuous animation loops) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full border border-gold/15"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full border border-gold/10"
+      />
 
       <div className="site-container relative z-10">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
@@ -68,22 +60,20 @@ export function WholesaleSection({ onSelectEnquiryType }) {
               {t.wholesale.description}
             </p>
 
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-cream/80">
-              {t.wholesale.supportingNote}
-            </p>
-
-            <div className="mt-7">
-              <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gold-light">
-                {t.wholesale.targetsTitle}
-              </p>
+            <div className="mt-6">
+              {t.wholesale.targetsTitle && (
+                <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gold-light">
+                  {t.wholesale.targetsTitle}
+                </p>
+              )}
 
               <motion.ul
                 initial={prefersReducedMotion ? false : 'hidden'}
                 whileInView={prefersReducedMotion ? undefined : 'visible'}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 'some' }}
                 variants={{
                   hidden: {},
-                  visible: { transition: { staggerChildren: 0.05 } }
+                  visible: { transition: { staggerChildren: 0.04 } }
                 }}
                 className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
               >
@@ -220,7 +210,7 @@ export function WholesaleSection({ onSelectEnquiryType }) {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0, y: 8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-gold/40 bg-offwhite p-4 sm:p-6 text-forest shadow-2xl"
+              className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-gold/40 bg-offwhite p-4 sm:p-6 text-forest shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-4 flex items-center justify-between gap-3">

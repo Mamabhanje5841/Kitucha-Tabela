@@ -132,7 +132,7 @@ export function PhotoPlaceholder({
 export function VideoPlaceholder({
   src,
   poster,
-  tag,
+  duration,
   title,
   description,
   playLabel,
@@ -140,32 +140,24 @@ export function VideoPlaceholder({
   onPlay
 }) {
   const VideoIcon = CustomIcon || Film;
+  const hasMedia = Boolean(poster || src);
 
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-earth/20 bg-offwhite shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card hover:border-gold/70">
-      <div className="relative aspect-video w-full overflow-hidden bg-forest-dark text-offwhite">
+      <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-forest via-forest-dark to-earth-dark/70 text-offwhite">
         {poster ? (
-          <>
-            <img
-              src={poster}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover opacity-35 blur-md scale-110"
-            />
-            <img
-              src={poster}
-              alt={title}
-              loading="lazy"
-              decoding="async"
-              className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          </>
+          <img
+            src={poster}
+            alt={title}
+            loading="lazy"
+            decoding="async"
+            className="relative z-10 h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          />
         ) : src ? (
           <video
             src={src}
-            preload="metadata"
-            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            preload="none"
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             aria-label={title}
           />
         ) : (
@@ -175,17 +167,20 @@ export function VideoPlaceholder({
               aria-hidden="true"
             />
             <VideoIcon className="mb-2 h-6 w-6 text-gold/85" aria-hidden="true" />
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-light">
-              MP4 • {tag}
-            </span>
           </div>
+        )}
+
+        {hasMedia && duration && (
+          <span className="absolute bottom-2.5 right-2.5 z-20 rounded-full border border-gold/40 bg-forest-dark/85 px-2.5 py-0.5 text-xs font-semibold text-offwhite">
+            {duration}
+          </span>
         )}
 
         <button
           type="button"
           onClick={onPlay}
           aria-label={`${playLabel}: ${title}`}
-          className="absolute inset-0 flex items-center justify-center bg-forest-dark/25 transition-colors duration-300 group-hover:bg-forest-dark/40"
+          className="absolute inset-0 z-20 flex items-center justify-center bg-forest-dark/25 transition-colors duration-300 group-hover:bg-forest-dark/40"
         >
           <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gold text-forest-dark shadow-gold transition-transform duration-300 group-hover:scale-110">
             <span
@@ -197,27 +192,11 @@ export function VideoPlaceholder({
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        {tag && (
-          <span className="text-xs font-semibold uppercase tracking-wider text-earth">
-            {tag}
-          </span>
-        )}
-        <h3 className="mt-1 font-heading text-lg font-bold text-forest">{title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-forest/75">{description}</p>
-        <div className="mt-4 pt-3 border-t border-cream-dark/70">
-          <button
-            type="button"
-            onClick={onPlay}
-            className="group/btn inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-earth transition-colors"
-          >
-            <Play
-              className="h-4 w-4 text-earth transition-transform duration-200 group-hover/btn:translate-x-0.5"
-              aria-hidden="true"
-            />
-            <span>{playLabel}</span>
-          </button>
-        </div>
+      <div className="flex flex-1 flex-col justify-start p-5">
+        <h3 className="font-heading text-lg font-bold text-forest transition-colors duration-200 group-hover:text-earth">
+          {title}
+        </h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-forest/75">{description}</p>
       </div>
     </div>
   );
@@ -225,36 +204,55 @@ export function VideoPlaceholder({
 
 /**
  * Centralized Official Brand Logo Component.
- * Uses `object-contain` on a clean light surface so the uploaded logo blends
- * naturally without cropping, stretching, or altering its original proportions.
+ * Uses `object-contain` with natural proportions and zero unnecessary framing
+ * on light backgrounds, keeping artwork sharp and legible across all screens.
  */
 export function LogoMark({
   src,
   alt = 'Mama Bhanje Dairy Official Logo',
   size = 'md', // 'sm' | 'md' | 'lg'
+  darkBg = false,
   className = ''
 }) {
   const sizeClasses = {
-    sm: 'h-10 w-[60px] rounded-xl p-0.5',
-    md: 'h-10 sm:h-11 lg:h-12 w-[60px] sm:w-[66px] lg:w-[72px] rounded-xl p-1',
-    lg: 'h-16 sm:h-[72px] w-[96px] sm:w-[108px] rounded-2xl p-1.5'
+    sm: 'h-11 sm:h-12 w-auto',
+    md: 'h-11 sm:h-14 lg:h-[60px] w-auto',
+    lg: 'h-16 sm:h-20 w-auto'
   };
 
   if (src) {
+    if (darkBg) {
+      return (
+        <div
+          className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white px-1.5 py-1 ${className}`}
+        >
+          <img
+            src={src}
+            alt={alt}
+            width={893}
+            height={659}
+            decoding="async"
+            loading="eager"
+            fetchPriority="high"
+            className={`${sizeClasses[size] || sizeClasses.md} object-contain`}
+          />
+        </div>
+      );
+    }
+
     return (
-      <div
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden bg-white border border-earth/25 shadow-sm ${
+      <img
+        src={src}
+        alt={alt}
+        width={893}
+        height={659}
+        decoding="async"
+        loading="eager"
+        fetchPriority="high"
+        className={`block shrink-0 rounded-lg object-contain ${
           sizeClasses[size] || sizeClasses.md
         } ${className}`}
-      >
-        <img
-          src={src}
-          alt={alt}
-          decoding="async"
-          loading="eager"
-          className="h-full w-full object-contain"
-        />
-      </div>
+      />
     );
   }
 
