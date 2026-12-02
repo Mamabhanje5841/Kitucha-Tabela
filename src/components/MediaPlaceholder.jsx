@@ -28,9 +28,8 @@ export function PhotoPlaceholder({
           src={src}
           alt={alt || title || 'Dairy farm photograph'}
           loading="lazy"
-          className={`h-full w-full ${
-            fit === 'contain' ? 'object-contain' : 'object-cover'
-          } transition-transform duration-500 group-hover:scale-[1.03] ${imageClassName}`}
+          className={`h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'
+            } transition-transform duration-500 group-hover:scale-[1.03] ${imageClassName}`}
         />
         {children}
       </div>
@@ -42,33 +41,30 @@ export function PhotoPlaceholder({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border ${
-        isDark
-          ? 'bg-forest-dark/70 border-gold/30 text-offwhite'
-          : 'bg-cream/55 border-earth/25 text-forest'
-      } ${aspectClass} ${className}`}
+      className={`relative overflow-hidden rounded-2xl border ${isDark
+        ? 'bg-forest-dark/70 border-gold/30 text-offwhite'
+        : 'bg-cream/55 border-earth/25 text-forest'
+        } ${aspectClass} ${className}`}
       role="img"
       aria-label={alt || title}
     >
       {/* Subtle hover zoom container */}
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-6 text-center transition-transform duration-500 ease-out group-hover:scale-[1.02]">
         <div
-          className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full border transition-transform duration-300 group-hover:scale-110 ${
-            isDark
-              ? 'bg-forest border-gold/40 text-gold-light'
-              : 'bg-offwhite border-earth/25 text-earth shadow-sm'
-          }`}
+          className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full border transition-transform duration-300 group-hover:scale-110 ${isDark
+            ? 'bg-forest border-gold/40 text-gold-light'
+            : 'bg-offwhite border-earth/25 text-earth shadow-sm'
+            }`}
         >
           <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
 
         {badge && (
           <span
-            className={`mb-2 inline-block rounded-full px-3 py-0.5 text-[11px] font-semibold tracking-wide uppercase ${
-              isDark
-                ? 'bg-gold/15 text-gold-light border border-gold/30'
-                : 'bg-offwhite/90 text-earth border border-earth/20'
-            }`}
+            className={`mb-2 inline-block rounded-full px-3 py-0.5 text-[11px] font-semibold tracking-wide uppercase ${isDark
+              ? 'bg-gold/15 text-gold-light border border-gold/30'
+              : 'bg-offwhite/90 text-earth border border-earth/20'
+              }`}
           >
             {badge}
           </span>
@@ -76,9 +72,8 @@ export function PhotoPlaceholder({
 
         {title && (
           <p
-            className={`text-sm sm:text-base font-bold leading-snug max-w-xs ${
-              isDark ? 'text-offwhite' : 'text-forest'
-            }`}
+            className={`text-sm sm:text-base font-bold leading-snug max-w-xs ${isDark ? 'text-offwhite' : 'text-forest'
+              }`}
           >
             {title}
           </p>
@@ -86,9 +81,8 @@ export function PhotoPlaceholder({
 
         {subtitle && (
           <p
-            className={`mt-1.5 text-xs sm:text-sm leading-relaxed max-w-xs ${
-              isDark ? 'text-cream/80' : 'text-forest/70'
-            }`}
+            className={`mt-1.5 text-xs sm:text-sm leading-relaxed max-w-xs ${isDark ? 'text-cream/80' : 'text-forest/70'
+              }`}
           >
             {subtitle}
           </p>
@@ -97,9 +91,8 @@ export function PhotoPlaceholder({
 
       {/* Subtle traditional inner border frame */}
       <div
-        className={`pointer-events-none absolute inset-3 rounded-xl border border-dashed ${
-          isDark ? 'border-gold/30' : 'border-earth/30'
-        }`}
+        className={`pointer-events-none absolute inset-3 rounded-xl border border-dashed ${isDark ? 'border-gold/30' : 'border-earth/30'
+          }`}
         aria-hidden="true"
       />
 
@@ -209,7 +202,7 @@ export function VideoPlaceholder({
  */
 export function LogoMark({
   src,
-  alt = 'Mama Bhanje Dairy Official Logo',
+  alt = 'Kitucha Tabela Official Logo',
   size = 'md', // 'sm' | 'md' | 'lg'
   darkBg = false,
   className = ''
@@ -229,8 +222,8 @@ export function LogoMark({
           <img
             src={src}
             alt={alt}
-            width={893}
-            height={659}
+            width={1024}
+            height={682}
             decoding="async"
             loading="eager"
             fetchPriority="high"
@@ -244,14 +237,13 @@ export function LogoMark({
       <img
         src={src}
         alt={alt}
-        width={893}
-        height={659}
+        width={1024}
+        height={682}
         decoding="async"
         loading="eager"
         fetchPriority="high"
-        className={`block shrink-0 rounded-lg object-contain ${
-          sizeClasses[size] || sizeClasses.md
-        } ${className}`}
+        className={`block shrink-0 rounded-lg object-contain ${sizeClasses[size] || sizeClasses.md
+          } ${className}`}
       />
     );
   }

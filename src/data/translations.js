@@ -1,7 +1,7 @@
 export const translations = {
   mr: {
     meta: {
-      title: 'मामा भांजे | शुद्ध म्हशीचे दूध, विश्वासाची परंपरा!'
+      title: 'Kitucha Tabela | किट्टूचा तबेला'
     },
     nav: {
       links: [
@@ -20,7 +20,7 @@ export const translations = {
       languageLabel: 'भाषा निवडा'
     },
     hero: {
-      eyebrow: 'मामा भांजे — पारंपरिक म्हशीचा गोठा आणि दूध पुरवठा',
+      eyebrow: 'किट्टूचा तबेला — पारंपरिक म्हशीचा गोठा आणि दूध पुरवठा',
       heading: 'शुद्ध म्हशीचे दूध, विश्वासाची परंपरा!',
       subheading:
         'ताज्या म्हशीच्या दुधाची विक्री आणि घरगुती तसेच व्यावसायिक ग्राहकांसाठी थेट दूध पुरवठा.',
@@ -29,22 +29,22 @@ export const translations = {
       ctaWholesale: 'व्यावसायिक दूध चौकशी',
       mediaPlaceholder: {
         badge: 'मुख्य गोठा व्हिडिओ / छायाचित्र जागा',
-        title: 'आमची लाडकी किट्टू ❤️',
+        title: 'आमच्या लाडक्या किट्टूचा तबेला ❤️',
         subtitle:
           'येथे आपल्या गोठ्याचा परिचय व्हिडिओ (MP4) किंवा मुख्य छायाचित्र जोडले जाईल.',
         specNote: 'शिफारस केलेले प्रमाण: १६:९ वाइडस्क्रीन • मूळ छायाचित्र / व्हिडिओ'
       },
-      caption: 'आमची लाडकी किट्टू ❤️',
+      caption: 'आमच्या लाडक्या किट्टूचा तबेला ❤️',
       whatsappOrderMessage:
-        'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
+        'नमस्कार, मला किट्टूचा तबेला कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
     },
     about: {
-      eyebrow: 'मामा भांजे — आमची ओळख',
+      eyebrow: 'किट्टूचा तबेला — आमची ओळख',
       heading: 'आमची परंपरा, आमचा विश्वास',
       description:
         'पारंपरिक पद्धतीने म्हशींचे संगोपन आणि ताज्या म्हशीच्या दुधाचा पुरवठा.',
       extendedCopy:
-        'मामा भांजे हा पारंपरिक म्हशीचा गोठा आणि दूध विक्री व्यवसाय आहे. स्वच्छता, प्रामाणिकपणा आणि ग्राहकांचा विश्वास जपत आम्ही घरगुती तसेच व्यावसायिक ग्राहकांना म्हशीचे दूध पुरवतो.',
+        'किट्टूचा तबेला हा पारंपरिक म्हशीचा गोठा आणि दूध विक्री व्यवसाय आहे. स्वच्छता, प्रामाणिकपणा आणि ग्राहकांचा विश्वास जपत आम्ही घरगुती तसेच व्यावसायिक ग्राहकांना म्हशीचे दूध पुरवतो.',
       pillars: [
         {
           title: 'पारंपरिक दुग्धव्यवसाय',
@@ -64,13 +64,13 @@ export const translations = {
     },
     owner: {
       sectionLabel: 'नेतृत्व',
-      businessLocation: 'मामा भांजे • पाथर्डी, अहिल्यानगर',
+      businessLocation: 'किट्टूचा तबेला • पाथर्डी, अहिल्यानगर',
       description:
         'ग्राहकांचा विश्वास, स्वच्छता आणि प्रामाणिक व्यवहार हीच आमच्या दुग्धव्यवसायाची ओळख.',
       ctaContact: 'दुधासाठी संपर्क साधा',
       ctaWhatsApp: 'WhatsApp वर चौकशी करा',
       whatsappMessage:
-        'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
+        'नमस्कार, मला किट्टूचा तबेला कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
       placeholder: {
         badge: 'मालकाचे छायाचित्र जागा',
         title: 'मालकाचे पोर्ट्रेट छायाचित्र',
@@ -78,7 +78,7 @@ export const translations = {
       }
     },
     products: {
-      eyebrow: 'मामा भांजे — शुद्ध म्हशीचे दूध',
+      eyebrow: 'किट्टूचा तबेला — शुद्ध म्हशीचे दूध',
       heading: 'आमचा दूध पुरवठा',
       subheading:
         'घरगुती आणि व्यावसायिक ग्राहकांसाठी म्हशीच्या दुधाचा पुरवठा.',
@@ -94,7 +94,7 @@ export const translations = {
           audienceSummary: 'कुटुंबे आणि स्थानिक ग्राहक.',
           cta: 'घरासाठी दूध मागवा',
           whatsappMessage:
-            'नमस्कार, मला मामा भांजे कडून घरगुती वापरासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
+            'नमस्कार, मला किट्टूचा तबेला कडून घरगुती वापरासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
         },
         {
           id: 'wholesale',
@@ -106,14 +106,14 @@ export const translations = {
           audienceSummary: 'हॉटेल्स, दुकाने आणि स्थानिक व्यावसायिक.',
           cta: 'व्यवसायासाठी दूध मागवा',
           whatsappMessage:
-            'नमस्कार, मला मामा भांजे कडून माझ्या दुकानासाठी / व्यवसायासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
+            'नमस्कार, मला किट्टूचा तबेला कडून माझ्या दुकानासाठी / व्यवसायासाठी म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
         }
       ]
     },
     farm: {
       eyebrow: 'आमच्या गोठ्याची झलक',
       heading: 'गोठा आणि म्हशींचे संगोपन',
-      supportingText: 'मामा भांजे गोठ्यातील म्हशी आणि दैनंदिन कामकाजाची छायाचित्रे.',
+      supportingText: 'किट्टूचा तबेला गोठ्यातील म्हशी आणि दैनंदिन कामकाजाची छायाचित्रे.',
       closeLabel: 'बंद करा',
       prevLabel: 'मागील छायाचित्र',
       nextLabel: 'पुढील छायाचित्र',
@@ -121,31 +121,31 @@ export const translations = {
         {
           id: 'photo-01-buffaloes',
           title: 'गोठ्यातील म्हशी',
-          alt: 'मामा भांजे गोठ्यातील म्हशींचे एकत्रित छायाचित्र',
+          alt: 'किट्टूचा तबेला गोठ्यातील म्हशींचे एकत्रित छायाचित्र',
           description: 'म्हशींचे एकत्रित छायाचित्र.'
         },
         {
           id: 'photo-02-closeup',
           title: 'म्हशीचे क्लोज-अप',
-          alt: 'मामा भांजे गोठ्यातील म्हशीचे जवळून टिपलेले छायाचित्र',
+          alt: 'किट्टूचा तबेला गोठ्यातील म्हशीचे जवळून टिपलेले छायाचित्र',
           description: 'म्हशीचे जवळून टिपलेले छायाचित्र.'
         },
         {
           id: 'photo-04-clean-gotha',
           title: 'स्वच्छ गोठा',
-          alt: 'मामा भांजे गोठ्यातील स्वच्छ आणि नीटनेटका परिसर',
+          alt: 'किट्टूचा तबेला गोठ्यातील स्वच्छ आणि नीटनेटका परिसर',
           description: 'स्वच्छ आणि नीटनेटका गोठा.'
         },
         {
           id: 'photo-05-morning-gotha',
           title: 'सकाळचे वातावरण',
-          alt: 'मामा भांजे गोठ्यातील सकाळची झलक',
+          alt: 'किट्टूचा तबेला गोठ्यातील सकाळची झलक',
           description: 'गोठ्यातील सकाळची सुंदर झलक.'
         },
         {
           id: 'photo-06-night-gotha',
           title: 'रात्रीचा गोठा',
-          alt: 'मामा भांजे गोठ्यातील रात्रीचे शांत वातावरण',
+          alt: 'किट्टूचा तबेला गोठ्यातील रात्रीचे शांत वातावरण',
           description: 'रात्रीच्या गोठ्याचे शांत वातावरण.'
         }
       ]
@@ -153,7 +153,7 @@ export const translations = {
     videos: {
       eyebrow: 'व्हिडिओ झलक',
       heading: 'आमचा दुग्धव्यवसाय जवळून पाहा',
-      subheading: 'मामा भांजे गोठ्यातील दैनंदिन कामकाजाचे व्हिडिओ.',
+      subheading: 'किट्टूचा तबेला गोठ्यातील दैनंदिन कामकाजाचे व्हिडिओ.',
       featuredBadge: 'विशेष ३६०° व्हिडिओ',
       playLabel: 'व्हिडिओ पहा',
       placeholderNote: 'MP4 व्हिडिओ फाइल जोडल्यानंतर येथे थेट व्हिडिओ प्ले होईल.',
@@ -163,13 +163,13 @@ export const translations = {
           id: 'video-360-gotha',
           tag: 'विशेष ३६०° व्हिडिओ',
           title: 'गोठ्याची 360° सफर',
-          description: 'मामा भांजे गोठ्याची ३६०° सफर.'
+          description: 'किट्टूचा तबेला गोठ्याची ३६०° सफर.'
         },
         {
           id: 'video-cinematic-gotha',
           tag: 'विशेष सिनेमॅटिक व्हिडिओ',
           title: 'गोठ्याचा सिनेमॅटिक व्हिडिओ',
-          description: 'मामा भांजे गोठ्याची खास सिनेमॅटिक झलक.'
+          description: 'किट्टूचा तबेला गोठ्याची खास सिनेमॅटिक झलक.'
         },
         {
           id: 'video-chara-kutti',
@@ -221,11 +221,11 @@ export const translations = {
       ctaPrimary: 'दुधासाठी संपर्क साधा',
       ctaWhatsApp: 'WhatsApp वर चौकशी करा',
       whatsappMessage:
-        'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
+        'नमस्कार, मला किट्टूचा तबेला कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.',
       mediaPlaceholder: {
         badge: 'व्यावसायिक दूध पुरवठा',
         title: 'दूध संकलन व पुरवठा',
-        alt: 'मामा भांजे गोठ्यातील दूध संकलन कॅन आणि दैनंदिन दूध पुरवठ्याची तयारी',
+        alt: 'किट्टूचा तबेला गोठ्यातील दूध संकलन कॅन आणि दैनंदिन दूध पुरवठ्याची तयारी',
         subtitle: 'दूध कॅन आणि दैनंदिन पुरवठ्याची तयारी.'
       }
     },
@@ -272,7 +272,7 @@ export const translations = {
         'आपली चौकशी WhatsApp साठी तयार झाली आहे. नवीन टॅबमध्ये WhatsApp उघडले नसेल तर खालील बटणावर क्लिक करा.',
       openWhatsAppFallback: 'WhatsApp पुन्हा उघडा',
       whatsappDefaultGreeting:
-        'नमस्कार, मला मामा भांजे कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
+        'नमस्कार, मला किट्टूचा तबेला कडून म्हशीचे दूध खरेदी करायचे आहे. कृपया अधिक माहिती द्या.'
     },
     footer: {
       motto: 'आपला विश्वास, आमची परंपरा!',
@@ -306,7 +306,7 @@ export const translations = {
 
   en: {
     meta: {
-      title: 'MAMA BHANJE | Pure Buffalo Milk, Trusted Freshness.'
+      title: 'Kitucha Tabela | किट्टूचा तबेला'
     },
     nav: {
       links: [
@@ -325,7 +325,7 @@ export const translations = {
       languageLabel: 'Select language'
     },
     hero: {
-      eyebrow: 'MAMA BHANJE — Traditional Buffalo Dairy & Milk Supply',
+      eyebrow: 'KITUCHA TABELA — Traditional Buffalo Dairy & Milk Supply',
       heading: 'Pure Buffalo Milk, Trusted Freshness.',
       subheading:
         'Fresh buffalo milk sold directly to local households, hotels, restaurants, tea shops, bakeries, sweet shops, and grocery stores across Maharashtra.',
@@ -334,22 +334,22 @@ export const translations = {
       ctaWholesale: 'Business Milk Enquiry',
       mediaPlaceholder: {
         badge: 'Hero Farm Video / Photograph Slot',
-        title: 'आमची लाडकी किट्टू ❤️',
+        title: 'आमच्या लाडक्या किट्टूचा तबेला ❤️',
         subtitle:
           'Your original dairy farm introduction video (MP4) or landscape farm photograph will be placed here.',
         specNote: 'Recommended ratio: 16:9 Widescreen • Genuine Farm Media'
       },
-      caption: 'आमची लाडकी किट्टू ❤️',
+      caption: 'आमच्या लाडक्या किट्टूचा तबेला ❤️',
       whatsappOrderMessage:
-        'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE. Please share more details.'
+        'Hello, I am interested in purchasing buffalo milk from KITUCHA TABELA. Please share more details.'
     },
     about: {
-      eyebrow: 'About MAMA BHANJE',
+      eyebrow: 'About KITUCHA TABELA',
       heading: 'Our Tradition, Your Trust',
       description:
         'We strive to deliver fresh buffalo milk while upholding the time-honoured values of traditional Maharashtrian dairy farming.',
       extendedCopy:
-        'Rooted in rural Maharashtra’s dairy culture, MAMA BHANJE is a traditional buffalo dairy farm focused strictly on selling fresh buffalo milk. From individual family kitchens to hotels, restaurants, tea shops, bakeries, sweet shops, and local grocery stores, we supply buffalo milk directly with honesty and consistency.',
+        'Rooted in rural Maharashtra’s dairy culture, KITUCHA TABELA is a traditional buffalo dairy farm focused strictly on selling fresh buffalo milk. From individual family kitchens to hotels, restaurants, tea shops, bakeries, sweet shops, and local grocery stores, we supply buffalo milk directly with honesty and consistency.',
       pillars: [
         {
           title: 'Traditional Dairy Values',
@@ -369,13 +369,13 @@ export const translations = {
     },
     owner: {
       sectionLabel: 'Leadership',
-      businessLocation: 'MAMA BHANJE • Pathardi, Ahilyanagar',
+      businessLocation: 'KITUCHA TABELA • Pathardi, Ahilyanagar',
       description:
         'Customer trust, cleanliness, and honest dealing are the true identity of our dairy business.',
       ctaContact: 'Contact Us for Milk',
       ctaWhatsApp: 'Enquire on WhatsApp',
       whatsappMessage:
-        'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE. Please share more details.',
+        'Hello, I am interested in purchasing buffalo milk from KITUCHA TABELA. Please share more details.',
       placeholder: {
         badge: 'Owner Portrait Slot',
         title: 'Owner Portrait Photograph',
@@ -383,7 +383,7 @@ export const translations = {
       }
     },
     products: {
-      eyebrow: 'MAMA BHANJE — Pure Buffalo Milk',
+      eyebrow: 'KITUCHA TABELA — Pure Buffalo Milk',
       heading: 'Our Milk Supply',
       subheading:
         'Buffalo milk supply for households and commercial customers.',
@@ -399,7 +399,7 @@ export const translations = {
           audienceSummary: 'Families and local households.',
           cta: 'Order Milk for Home',
           whatsappMessage:
-            'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE for my household. Please share more details.'
+            'Hello, I am interested in purchasing buffalo milk from KITUCHA TABELA for my household. Please share more details.'
         },
         {
           id: 'wholesale',
@@ -411,7 +411,7 @@ export const translations = {
           audienceSummary: 'Hotels, shops, and local businesses.',
           cta: 'Order Milk for Business',
           whatsappMessage:
-            'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE for my shop or business. Please share more details.'
+            'Hello, I am interested in purchasing buffalo milk from KITUCHA TABELA for my shop or business. Please share more details.'
         }
       ]
     },
@@ -419,7 +419,7 @@ export const translations = {
       eyebrow: 'A Glimpse of Our Farm',
       heading: 'Farm & Buffalo Care',
       supportingText:
-        'Photographs of our buffaloes and daily farm activities at MAMA BHANJE.',
+        'Photographs of our buffaloes and daily farm activities at KITUCHA TABELA.',
       closeLabel: 'Close preview',
       prevLabel: 'Previous photo',
       nextLabel: 'Next photo',
@@ -427,31 +427,31 @@ export const translations = {
         {
           id: 'photo-01-buffaloes',
           title: 'Buffaloes at the Farm',
-          alt: 'Collective photo of buffaloes at MAMA BHANJE dairy farm',
+          alt: 'Collective photo of buffaloes at KITUCHA TABELA dairy farm',
           description: 'Collective photograph of our dairy buffaloes.'
         },
         {
           id: 'photo-02-closeup',
           title: 'Buffalo Close-up',
-          alt: 'Close-up photograph of a buffalo at MAMA BHANJE dairy farm',
+          alt: 'Close-up photograph of a buffalo at KITUCHA TABELA dairy farm',
           description: 'Close-up photograph of a healthy dairy buffalo.'
         },
         {
           id: 'photo-04-clean-gotha',
           title: 'Clean Dairy Farm',
-          alt: 'Clean and tidy dairy farm premises at MAMA BHANJE',
+          alt: 'Clean and tidy dairy farm premises at KITUCHA TABELA',
           description: 'Clean and well-maintained dairy shed.'
         },
         {
           id: 'photo-05-morning-gotha',
           title: 'Morning Atmosphere',
-          alt: 'Morning glimpse of MAMA BHANJE dairy farm',
+          alt: 'Morning glimpse of KITUCHA TABELA dairy farm',
           description: 'Beautiful morning glimpse of the farm.'
         },
         {
           id: 'photo-06-night-gotha',
           title: 'Night Shed Care',
-          alt: 'Peaceful night atmosphere at MAMA BHANJE dairy farm',
+          alt: 'Peaceful night atmosphere at KITUCHA TABELA dairy farm',
           description: 'Peaceful night environment at the dairy shed.'
         }
       ]
@@ -459,7 +459,7 @@ export const translations = {
     videos: {
       eyebrow: 'Video Gallery',
       heading: 'Watch Our Dairy Up Close',
-      subheading: 'Authentic videos of daily operations at MAMA BHANJE farm.',
+      subheading: 'Authentic videos of daily operations at KITUCHA TABELA farm.',
       featuredBadge: 'Featured 360° Tour',
       playLabel: 'Watch Video',
       placeholderNote: 'Connect your MP4 video file in businessConfig.js to play directly here.',
@@ -469,13 +469,13 @@ export const translations = {
           id: 'video-360-gotha',
           tag: 'Featured 360° Tour',
           title: '360° Gotha Tour',
-          description: '360-degree view of the MAMA BHANJE farm.'
+          description: '360-degree view of the KITUCHA TABELA farm.'
         },
         {
           id: 'video-cinematic-gotha',
           tag: 'Featured Cinematic Video',
           title: 'Cinematic Gotha Video',
-          description: 'Scenic cinematic glimpse of the MAMA BHANJE dairy farm.'
+          description: 'Scenic cinematic glimpse of the KITUCHA TABELA dairy farm.'
         },
         {
           id: 'video-chara-kutti',
@@ -527,11 +527,11 @@ export const translations = {
       ctaPrimary: 'Contact Us for Milk',
       ctaWhatsApp: 'Enquire on WhatsApp',
       whatsappMessage:
-        'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE. Please share more details.',
+        'Hello, I am interested in purchasing buffalo milk from KITUCHA TABELA. Please share more details.',
       mediaPlaceholder: {
         badge: 'Commercial Milk Supply',
         title: 'Milk Collection & Supply',
-        alt: 'Milk cans and daily supply readiness at MAMA BHANJE farm',
+        alt: 'Milk cans and daily supply readiness at KITUCHA TABELA farm',
         subtitle: 'Milk cans and daily supply preparation.'
       }
     },
@@ -579,7 +579,7 @@ export const translations = {
         'Your WhatsApp enquiry is ready. If WhatsApp did not open in a new tab, use the button below.',
       openWhatsAppFallback: 'Open WhatsApp Again',
       whatsappDefaultGreeting:
-        'Hello, I am interested in purchasing buffalo milk from MAMA BHANJE. Please share more details.'
+        'Hello, I am interested in purchasing buffalo milk from KITUCHA TABELA. Please share more details.'
     },
     footer: {
       motto: 'Your Trust, Our Tradition!',

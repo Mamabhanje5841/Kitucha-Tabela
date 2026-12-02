@@ -8,7 +8,7 @@ const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 /**
  * Full-screen intro overlay shown on every fresh visit or page refresh (~2.2s),
- * highlighting Kittu's original portrait first, followed by the MAMA BHANJE mark.
+ * highlighting Kittu's original portrait first, followed by the KITUCHA TABELA mark.
  */
 export function BrandLoader() {
   const prefersReducedMotion = useReducedMotion();
@@ -30,7 +30,7 @@ export function BrandLoader() {
           key="brand-loader"
           role="dialog"
           aria-modal="true"
-          aria-label="आमची लाडकी किट्टू ❤️ — MAMA BHANJE"
+          aria-label="आमच्या लाडक्या किट्टूचा तबेला ❤️ — KITUCHA TABELA"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -49,7 +49,7 @@ export function BrandLoader() {
               <div className="mx-auto w-full max-w-[260px] sm:max-w-[310px] md:max-w-[340px] overflow-hidden rounded-3xl border border-gold/45 bg-offwhite p-2 sm:p-2.5 shadow-card">
                 <img
                   src={kittuSrc}
-                  alt="आमची लाडकी किट्टू ❤️"
+                  alt="आमच्या लाडक्या किट्टूचा तबेला ❤️"
                   width={768}
                   height={1024}
                   loading="eager"
@@ -62,7 +62,7 @@ export function BrandLoader() {
 
             {/* Caption */}
             <p className="mt-4 font-heading text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-forest">
-              आमची लाडकी किट्टू ❤️
+              आमच्या लाडक्या किट्टूचा तबेला ❤️
             </p>
 
             {/* Secondary Brand Identity (Logo + Name Only) */}

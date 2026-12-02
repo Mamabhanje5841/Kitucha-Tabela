@@ -128,11 +128,10 @@ export function Navbar() {
     <>
       <header
         ref={headerRef}
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-          scrolled
-            ? 'bg-offwhite/98 backdrop-blur-md border-b border-earth/20 shadow-[0_6px_24px_-12px_rgba(37,75,50,0.16)]'
-            : 'bg-offwhite/95 backdrop-blur-sm border-b border-earth/12'
-        }`}
+        className={`sticky top-0 z-40 w-full transition-all duration-300 ${scrolled
+          ? 'bg-offwhite/98 backdrop-blur-md border-b border-earth/20 shadow-[0_6px_24px_-12px_rgba(37,75,50,0.16)]'
+          : 'bg-offwhite/95 backdrop-blur-sm border-b border-earth/12'
+          }`}
       >
         <div className="site-container flex h-[64px] sm:h-[72px] xl:h-[76px] items-center justify-between gap-2 sm:gap-3 xl:gap-4">
           {/* Left: Official Logo + Brand Identity */}
@@ -144,8 +143,8 @@ export function Navbar() {
             <img
               src={businessConfig.media.logo.src}
               alt={businessConfig.media.logo.alt}
-              width={893}
-              height={659}
+              width={1024}
+              height={682}
               decoding="async"
               loading="eager"
               fetchPriority="high"
@@ -174,11 +173,10 @@ export function Navbar() {
                   href={`#${link.id}`}
                   onClick={(e) => handleLinkClick(e, link.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`group relative whitespace-nowrap rounded-lg px-2 xl:px-2.5 2xl:px-3 py-2 text-[13px] 2xl:text-sm transition-colors duration-200 ${
-                    isActive
-                      ? 'bg-cream/80 font-semibold text-forest'
-                      : 'font-medium text-forest/80 hover:bg-cream/50 hover:text-forest'
-                  }`}
+                  className={`group relative whitespace-nowrap rounded-lg px-2 xl:px-2.5 2xl:px-3 py-2 text-[13px] 2xl:text-sm transition-colors duration-200 ${isActive
+                    ? 'bg-cream/80 font-semibold text-forest'
+                    : 'font-medium text-forest/80 hover:bg-cream/50 hover:text-forest'
+                    }`}
                 >
                   <span>{link.label}</span>
                   {isActive ? (
@@ -218,9 +216,8 @@ export function Navbar() {
                 type="button"
                 onClick={() => setLanguage('mr')}
                 aria-pressed={language === 'mr'}
-                className={`relative rounded-full px-2 sm:px-2.5 py-1 transition-colors duration-200 ${
-                  language === 'mr' ? 'text-offwhite' : 'text-forest/80 hover:text-forest'
-                }`}
+                className={`relative rounded-full px-2 sm:px-2.5 py-1 transition-colors duration-200 ${language === 'mr' ? 'text-offwhite' : 'text-forest/80 hover:text-forest'
+                  }`}
               >
                 {language === 'mr' && (
                   <motion.span
@@ -237,9 +234,8 @@ export function Navbar() {
                 type="button"
                 onClick={() => setLanguage('en')}
                 aria-pressed={language === 'en'}
-                className={`relative rounded-full px-2 sm:px-2.5 py-1 transition-colors duration-200 ${
-                  language === 'en' ? 'text-offwhite' : 'text-forest/80 hover:text-forest'
-                }`}
+                className={`relative rounded-full px-2 sm:px-2.5 py-1 transition-colors duration-200 ${language === 'en' ? 'text-offwhite' : 'text-forest/80 hover:text-forest'
+                  }`}
               >
                 {language === 'en' && (
                   <motion.span
@@ -316,8 +312,8 @@ export function Navbar() {
                     <img
                       src={businessConfig.media.logo.src}
                       alt={businessConfig.media.logo.alt}
-                      width={893}
-                      height={659}
+                      width={1024}
+                      height={682}
                       className="h-10 w-auto shrink-0 object-contain mix-blend-multiply"
                     />
                     <div className="min-w-0">
@@ -341,17 +337,15 @@ export function Navbar() {
                         href={`#${link.id}`}
                         onClick={(e) => handleLinkClick(e, link.id)}
                         aria-current={isActive ? 'location' : undefined}
-                        className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-[15px] transition-colors ${
-                          isActive
-                            ? 'bg-cream/90 ring-1 ring-gold/45 font-semibold text-forest'
-                            : 'font-medium text-forest/85 hover:bg-cream/55 hover:text-forest'
-                        }`}
+                        className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-[15px] transition-colors ${isActive
+                          ? 'bg-cream/90 ring-1 ring-gold/45 font-semibold text-forest'
+                          : 'font-medium text-forest/85 hover:bg-cream/55 hover:text-forest'
+                          }`}
                       >
                         <span className="flex items-center gap-2.5">
                           <span
-                            className={`h-4 w-1 rounded-full transition-colors ${
-                              isActive ? 'bg-gold' : 'bg-transparent'
-                            }`}
+                            className={`h-4 w-1 rounded-full transition-colors ${isActive ? 'bg-gold' : 'bg-transparent'
+                              }`}
                             aria-hidden="true"
                           />
                           <span>{link.label}</span>
