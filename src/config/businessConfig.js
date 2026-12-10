@@ -101,9 +101,9 @@ export const businessConfig = {
     embedUrl: 'https://www.google.com/maps?q=19.064418,75.291000&output=embed'
   },
 
-  // SEO & Domain Placeholders
+  // SEO & Domain Configuration
   seo: {
-    canonicalUrl: 'https://example-dairy-business.in/',
+    canonicalUrl: 'https://kitucha-tabela.vercel.app/',
     siteName: {
       mr: 'किट्टूचा तबेला',
       en: 'KITUCHA TABELA'
