@@ -28,8 +28,8 @@ export function BrandLoader() {
       {visible && (
         <motion.div
           key="brand-loader"
-          role="dialog"
-          aria-modal="true"
+          role="status"
+          aria-live="polite"
           aria-label="आमच्या लाडक्या किट्टूचा तबेला ❤️ — KITUCHA TABELA"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
@@ -53,7 +53,7 @@ export function BrandLoader() {
                   width={768}
                   height={1024}
                   loading="eager"
-                  fetchPriority="high"
+                  fetchpriority="high"
                   decoding="sync"
                   className="mx-auto block h-auto max-h-[48dvh] sm:max-h-[54dvh] w-full rounded-2xl object-contain"
                 />

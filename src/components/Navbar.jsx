@@ -147,7 +147,7 @@ export function Navbar() {
               height={682}
               decoding="async"
               loading="eager"
-              fetchPriority="high"
+              fetchpriority="high"
               className="block h-11 sm:h-12 xl:h-[52px] w-auto shrink-0 object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.03]"
             />
             <div className="min-w-0">

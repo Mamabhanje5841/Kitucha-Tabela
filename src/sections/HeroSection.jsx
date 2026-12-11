@@ -7,7 +7,7 @@ import { PhotoPlaceholder } from '../components/MediaPlaceholder';
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 export function HeroSection({ onSelectEnquiryType }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const { hero } = businessConfig.media;
 
@@ -138,11 +138,11 @@ export function HeroSection({ onSelectEnquiryType }) {
                 <div className="overflow-hidden rounded-2xl border border-gold/40 bg-cream/40 shadow-sm">
                   <img
                     src={hero.src}
-                    alt={t.hero.caption}
+                    alt={`${t.hero.caption} — ${businessConfig.businessName[language]}, ${businessConfig.heroLocation[language]}`}
                     width={768}
                     height={1024}
                     loading="eager"
-                    fetchPriority="high"
+                    fetchpriority="high"
                     decoding="sync"
                     className="block h-auto w-full object-contain"
                   />

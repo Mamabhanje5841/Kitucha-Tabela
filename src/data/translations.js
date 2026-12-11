@@ -1,7 +1,7 @@
 export const translations = {
   mr: {
     meta: {
-      title: 'Kitucha Tabela | किट्टूचा तबेला'
+      title: 'Kitucha Tabela | किट्टूचा तबेला – शुद्ध म्हशीचे दूध'
     },
     nav: {
       links: [
@@ -306,7 +306,7 @@ export const translations = {
 
   en: {
     meta: {
-      title: 'Kitucha Tabela | किट्टूचा तबेला'
+      title: 'Kitucha Tabela | किट्टूचा तबेला – Pure Buffalo Milk'
     },
     nav: {
       links: [

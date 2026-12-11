@@ -57,7 +57,9 @@ export function AboutSection() {
                   <div className="relative w-full overflow-hidden rounded-2xl border border-gold/35 bg-cream/60">
                     <img
                       src={businessConfig.media.aboutOwnerPhoto.src}
-                      alt={`${businessConfig.ownerDisplayName[language]} — ${businessConfig.businessName[language]}`}
+                      alt={`${businessConfig.ownerDisplayName[language]} — ${businessConfig.businessName[language]}, ${businessConfig.heroLocation[language]}`}
+                      width={576}
+                      height={1024}
                       loading="lazy"
                       decoding="async"
                       className="block w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.02]"

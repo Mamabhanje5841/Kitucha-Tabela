@@ -26,7 +26,7 @@ export function OwnerSection() {
                 <div className="group mx-auto max-w-[300px] sm:max-w-xs md:max-w-none rounded-2xl border border-gold/40 bg-cream/35 p-2 shadow-soft transition-shadow duration-300 hover:shadow-card">
                   <PhotoPlaceholder
                     src={businessConfig.media.ownerPortrait.src}
-                    alt={businessConfig.ownerDisplayName[language]}
+                    alt={`${businessConfig.ownerDisplayName[language]} — ${businessConfig.businessName[language]}, ${businessConfig.shortLocation[language]}`}
                     badge={t.owner.placeholder.badge}
                     title={t.owner.placeholder.title}
                     subtitle={t.owner.placeholder.subtitle}

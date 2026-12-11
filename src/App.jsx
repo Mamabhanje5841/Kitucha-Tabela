@@ -1,36 +1,18 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './hooks/useLanguage';
 import { BrandLoader } from './components/BrandLoader';
 import { Navbar } from './components/Navbar';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { HeroSection } from './sections/HeroSection';
-
-// Lazy-load below-the-fold sections so initial load prioritizes Intro, Navbar & Hero
-const AboutSection = lazy(() =>
-  import('./sections/AboutSection').then((m) => ({ default: m.AboutSection }))
-);
-const OwnerSection = lazy(() =>
-  import('./sections/OwnerSection').then((m) => ({ default: m.OwnerSection }))
-);
-const ProductsSection = lazy(() =>
-  import('./sections/ProductsSection').then((m) => ({ default: m.ProductsSection }))
-);
-const FarmSection = lazy(() =>
-  import('./sections/FarmSection').then((m) => ({ default: m.FarmSection }))
-);
-const VideoSection = lazy(() =>
-  import('./sections/VideoSection').then((m) => ({ default: m.VideoSection }))
-);
-const WholesaleSection = lazy(() =>
-  import('./sections/WholesaleSection').then((m) => ({ default: m.WholesaleSection }))
-);
-const ContactSection = lazy(() =>
-  import('./sections/ContactSection').then((m) => ({ default: m.ContactSection }))
-);
-const FooterSection = lazy(() =>
-  import('./sections/FooterSection').then((m) => ({ default: m.FooterSection }))
-);
+import { AboutSection } from './sections/AboutSection';
+import { OwnerSection } from './sections/OwnerSection';
+import { ProductsSection } from './sections/ProductsSection';
+import { FarmSection } from './sections/FarmSection';
+import { VideoSection } from './sections/VideoSection';
+import { WholesaleSection } from './sections/WholesaleSection';
+import { ContactSection } from './sections/ContactSection';
+import { FooterSection } from './sections/FooterSection';
 
 export default function App() {
   const [selectedEnquiryType, setSelectedEnquiryType] = useState('retail');
@@ -53,20 +35,16 @@ export default function App() {
 
           <main className="flex-1">
             <HeroSection onSelectEnquiryType={handleSelectEnquiryType} />
-            <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>
-              <AboutSection />
-              <OwnerSection />
-              <ProductsSection onSelectEnquiryType={handleSelectEnquiryType} />
-              <FarmSection />
-              <VideoSection />
-              <WholesaleSection onSelectEnquiryType={handleSelectEnquiryType} />
-              <ContactSection selectedEnquiryType={selectedEnquiryType} />
-            </Suspense>
+            <AboutSection />
+            <OwnerSection />
+            <ProductsSection onSelectEnquiryType={handleSelectEnquiryType} />
+            <FarmSection />
+            <VideoSection />
+            <WholesaleSection onSelectEnquiryType={handleSelectEnquiryType} />
+            <ContactSection selectedEnquiryType={selectedEnquiryType} />
           </main>
 
-          <Suspense fallback={null}>
-            <FooterSection />
-          </Suspense>
+          <FooterSection />
           <FloatingWhatsApp />
         </div>
       </LanguageProvider>

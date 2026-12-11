@@ -226,7 +226,7 @@ export function LogoMark({
             height={682}
             decoding="async"
             loading="eager"
-            fetchPriority="high"
+            fetchpriority="high"
             className={`${sizeClasses[size] || sizeClasses.md} object-contain`}
           />
         </div>
@@ -241,7 +241,7 @@ export function LogoMark({
         height={682}
         decoding="async"
         loading="eager"
-        fetchPriority="high"
+        fetchpriority="high"
         className={`block shrink-0 rounded-lg object-contain ${sizeClasses[size] || sizeClasses.md
           } ${className}`}
       />
